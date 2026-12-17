@@ -105,6 +105,12 @@ header nav .logo{font-family:var(--mono);font-weight:700;color:var(--ink);margin
 .media{aspect-ratio:16/9;background:var(--tint);border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--dim);font-size:13px;margin:16px 0;text-align:center;padding:8px}
 .media.tall{aspect-ratio:9/16;max-width:300px}
 .media video,.media img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+/* 그림이 들어간 자리: 점선 대신 실선, 아래에 설명 한 줄 */
+.media.has{display:block;aspect-ratio:auto;border-style:solid;padding:0;background:#0f1a24;position:relative}
+.media.has a{display:block;width:100%;aspect-ratio:16/9}
+.media.has img{display:block;border-radius:10px 10px 0 0}
+.media.has figcaption{display:block;width:100%;background:var(--panel);color:var(--dim);font-size:12px;padding:6px 10px;border-radius:0 0 10px 10px;text-align:left}
+.media.has a:hover img{opacity:.92}
 
 /* 구현: 단계 목록 */
 .stage{display:grid;grid-template-columns:1fr 280px;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
@@ -112,9 +118,11 @@ header nav .logo{font-family:var(--mono);font-weight:700;color:var(--ink);margin
 .stage .sub{color:var(--dim);font-size:14px}
 .stage ul{margin:10px 0 0 18px;font-size:14px}
 .stage .media{margin:0}
+/* 게임 화면(16:9) 클립이 있는 단계는 그림 칸을 넓혀 HUD 글자가 보이게 */
+.stage.wide{grid-template-columns:1fr 1.15fr;align-items:start}
 pre{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:13px;line-height:1.6;margin-top:12px;grid-column:1/-1}
 pre code{background:none;color:var(--text);padding:0}
-@media (max-width:760px){.stage{grid-template-columns:1fr}}
+@media (max-width:760px){.stage,.stage.wide{grid-template-columns:1fr}}
 
 /* 문제 · 해결 */
 .case{border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
@@ -341,15 +349,77 @@ public class GameManager : SingletonBehaviour<GameManager>
   ai: 'Claude Code — 스펙·구조 결정 문서 작성 보조, 구현 보조. 설계 결정과 코드 검토는 직접 <span class="todo">TODO: 확인</span>',
 },
 
-/* ── 두 번째 프로젝트 틀: 복사해서 채웁니다 ── */
+/* ── 3D 팀 프로젝트: 클립은 Unity 에디터에서 실제 플레이 화면을 녹화한 것 (assets/lumen/*.webp) ── */
 {
-  id: 'project2', badge: 'P2', name: '프로젝트 2',
-  one: '<span class="todo">TODO</span> 장르 · 인원',
-  facts: [['기간', '<span class="todo">TODO</span>'], ['인원', '<span class="todo">TODO</span>'], ['역할', '<span class="todo">TODO</span>'], ['링크', '<span class="todo">TODO</span>']],
-  lead: '<span class="todo">TODO</span> 한 문단 요약',
-  body: [], credit: '<span class="todo">TODO</span> 팀원 담당',
-  media: { label: '대표 화면 자리' }, stats: [], tags: [],
-  assets: '<span class="todo">TODO</span>', ai: '<span class="todo">TODO</span>',
+  id: 'lumen', badge: 'LU', name: 'Lumen',
+  one: '3D 로그라이트 액션 · 팀 프로젝트',
+  facts: [
+    ['기간', '2026.11.09 — 2026.12.01'],
+    ['인원', '4명 <span class="todo">TODO: 커밋 작성자 기준, 확인</span>'],
+    ['플랫폼', 'PC (Windows)'],
+    ['엔진', 'Unity 6000.3 · URP'],
+    ['역할', '몬스터 · 엘리트 AI, 전투 피드백(VFX · SFX), 웨이브, 전투 HUD · UI 연출'],
+    ['링크', '<a href="https://github.com/GA1-3DTeam-Project-5/3d-team05" target="_blank" rel="noopener">GitHub</a> <span class="todo">TODO: 공개 여부 확인</span>'],
+  ],
+  lead: '빛 공격으로 적에게 <b>빛 스택</b>을 쌓고, 어둠 공격으로 터뜨리는 <b>3D 로그라이트 액션</b>입니다. 스테이지마다 웨이브 3개를 넘기면 수호자(엘리트)가 나오고, 레벨업마다 증강 3장 중 1장을 고릅니다.',
+  body: [
+    '몬스터 쪽 전부(상태 머신, 일반 몬스터 3종, 엘리트 거미 · 샌드웜)와 그 피드백, 웨이브 진행, 전투 HUD와 UI 연출을 맡았습니다.',
+  ],
+  media: { src: 'assets/lumen/spider-intro.webp', alt: '거미 엘리트가 거미줄을 타고 내려와 포효한 뒤 이름 소개가 뜨는 등장 컷씬', cap: '엘리트(거미) 등장 컷씬 — Timeline · 소개 이미지 · 이름 배너' },
+  credit: '플레이어 조작 · 스킬, 맵, 아트 등은 팀원 담당입니다. 클립 속 플레이어 공격은 팀원 작업이고, 맞은 몬스터의 반응 · 빛 스택 · HUD 연출이 제 작업입니다. <span class="todo">TODO: 팀원 이름 · 담당</span>',
+  stats: [['155', '', 'Commits (본인)'], ['96', '', 'feat'], ['3', ' 종', 'Monsters'], ['2', ' 종', 'Elites']],
+  tags: ['Unity 6', 'C#', 'URP', 'NavMesh', 'Timeline', 'DOTween', 'ScriptableObject', 'Object Pooling'],
+
+  stages: [
+    { t: '빛 스택 · 빛 폭발', s: '빛으로 쌓고, 어둠으로 터뜨린다',
+      d: '빛 공격에 맞은 몬스터 머리 위에 스택 표식이 쌓이고, 어둠 공격에 맞으면 스택을 모두 소모하며 주변까지 빛 폭발이 일어납니다.',
+      li: ['<code>ILightStackable</code> 인터페이스로 스택 규칙을 몬스터에 적용', '빛 공격을 한동안 받지 않으면 스택이 1씩 줄어드는 타이머', '빛 피격 · 어둠 피격 · 폭발 VFX와 효과음 분리'],
+      g: ['Interface', 'VFX', 'SFX'],
+      media: { src: 'assets/lumen/light-burst.webp', alt: '슬라임에 빛 공격으로 스택 6을 쌓은 뒤 어둠 모드 검 공격으로 빛 폭발을 일으키는 장면', cap: '빛 공격 → 스택 x6 → 어둠 공격 → 빛 폭발' } },
+    { t: '몬스터 상태 머신 · 일반 몬스터 3종', s: '근접 · 원거리 · 돌진형',
+      d: '<code>Monster</code> 기반 클래스와 상태 클래스(대기 · 배회 · 추적 · 공격 · 피격 · 기절 · 사망)로 몬스터 행동을 나눴습니다.',
+      li: ['근접(슬라임) · 원거리(투사체) · 돌진형 몬스터', '피드백을 <code>MonsterFeedback</code> · VFX · SFX 컴포넌트로 분리', '몬스터 · 투사체 오브젝트 풀링', '효과음은 ScriptableObject로 묶고 거리 감쇠 적용'],
+      g: ['FSM', 'NavMesh', 'Object Pooling', 'ScriptableObject'] },
+    { t: '엘리트 몬스터 · 등장 컷씬', s: '거미와 샌드웜, 그리고 첫 등장 연출',
+      d: '각 스테이지 3번째 웨이브에 나오는 엘리트를 만들고, 처음 나올 때 Timeline 컷씬으로 소개합니다.',
+      li: ['거미: 공중 낙하 · 원거리 패턴, 다리 IK와 리그 전환 자세 블렌딩', '샌드웜: 땅속 굴착 공격, 카메라 흔들림', '등장 컷씬: 포효 · 소개 이미지 · 이름 배너, ESC 길게 눌러 건너뛰기', '컷씬 중 레벨업하면 증강 선택을 컷씬 뒤로 미룸'],
+      g: ['Timeline', 'IK', 'Cinematic'],
+      media: { src: 'assets/lumen/spider-intro.webp', alt: '거미 엘리트 등장 컷씬', cap: '거미 엘리트 등장 컷씬' } },
+    { t: '엘리트 체력바 · 처치', s: '보스 체력바에 체력과 빛 스택을 함께',
+      d: '엘리트는 화면 하단 이름 체력바에 체력과 빛 스택을 표시합니다. 스택을 쌓고 어둠 공격으로 마무리하면 사망 연출이 재생됩니다.',
+      li: ['엘리트 전용 HUD에 체력 · 빛 스택 칸 표시', '거미 사망 애니메이션', '죽는 타격에도 피격 VFX · 피격음 재생'],
+      g: ['HUD', 'Animation'],
+      media: { src: 'assets/lumen/elite-hud-kill.webp', alt: '거미 엘리트에게 빛 스택을 쌓고 어둠 공격으로 처치하는 장면, 하단 체력바에 스택 칸이 채워짐', cap: '엘리트 체력바의 빛 스택 칸 → 처치' } },
+    { t: '웨이브 시스템 · 스테이지 배너', s: '시간차 소환 묶음으로 웨이브 구성',
+      d: '웨이브를 시간차 소환 묶음(<code>SpawnBatch</code>)으로 데이터화하고, 스테이지 · 웨이브 시작을 배너로 알립니다.',
+      li: ['<code>StageWaveDataSO</code> · <code>WaveRuleSO</code>로 웨이브 구성과 규칙 분리', '3번째 웨이브 뒤 수호자(엘리트) 소환', '루멘 HUD 스테이지 · 웨이브 배너 연출 (DOTween)'],
+      g: ['ScriptableObject', 'DOTween', 'Coroutine'],
+      media: { src: 'assets/lumen/stage-banner.webp', alt: '제 1 구역 잠든 숲 스테이지 배너와 웨이브 1/3 알림이 뜨는 장면', cap: '스테이지 시작 배너 · 웨이브 알림' } },
+    { t: '클리어 연출', s: '남은 적 수 → CLEAR → 스테이지 클리어',
+      d: '남은 적 수가 0이 되면 HUD가 CLEAR로 바뀌고, 모든 웨이브를 넘기면 스테이지 클리어 배너가 뜹니다.',
+      li: ['남은 적 수 패널 CLEAR 연출', '웨이브 전체 클리어 배너'],
+      g: ['uGUI', 'DOTween'],
+      media: { src: 'assets/lumen/stage-clear.webp', alt: '남은 적 수가 CLEAR로 바뀌고 스테이지 클리어 배너가 뜨는 장면', cap: '남은 적 CLEAR · 스테이지 클리어 배너' } },
+    { t: '증강 선택 UI', s: '레벨업마다 3장 중 1장',
+      d: '레벨업하면 게임 시간을 멈추고 증강 카드 3장을 띄웁니다. 시간이 멈춰도 연출은 unscaled 시간으로 움직입니다.',
+      li: ['증강 데이터 ScriptableObject · 무작위 3장 뽑기', '카드에 현재 중첩 수 표시, 최대 중첩 증강 제외', '보유 증강 HUD 연동', '카드를 누른 클릭이 공격으로 이어지지 않게 입력 차단'],
+      g: ['ScriptableObject', 'DOTween', 'uGUI'],
+      media: { src: 'assets/lumen/augment-select.webp', alt: '레벨업 시 마법진과 함께 증강 카드 3장이 펼쳐지고 하나를 고르는 장면', cap: '증강 선택 패널 등장 → 선택' } },
+  ],
+
+  log: [
+    ['11.09', '몬스터 · 상태 클래스 정의, 몬스터 체력바'],
+    ['11.12', '빛 스택 표시 · 피격 · 빛 폭발 VFX'],
+    ['11.16', '웨이브 시스템'],
+    ['11.17', '거미 · 샌드웜 공격 패턴'],
+    ['11.18', 'DOTween UI 연출 (배너 · 증강 패널)'],
+    ['11.27', '거미 등장 연출 · 루멘 HUD 교체'],
+    ['11.29', '샌드웜 등장 컷씬 · 시간차 소환 묶음'],
+    ['11.30', '튜토리얼 씬 · 보유 증강 패널 · 밸런스'],
+  ],
+
+  assets: '<span class="todo">TODO</span> DOTween, 몬스터 모델(Polyart 계열), VFX · UI 에셋 출처',
+  ai: '<span class="todo">TODO</span> Gemini 코드 리뷰 반영, Claude Code 등 사용 범위',
 },
 ];
 
@@ -361,7 +431,12 @@ let cur = 0, tab = 'overview';
 // 해당 탭에 내용이 있는지 확인 (배열은 비어 있지 않아야 함)
 const has = (p, t) => t === 'overview' || (p[t] && (Array.isArray(p[t]) ? p[t].length > 0 : true));
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const media = m => m ? `<div class="media${m.tall ? ' tall' : ''}">${m.src ? `<video src="${m.src}" muted loop autoplay playsinline></video>` : m.label}</div>` : '';
+// 그림 자리: src가 없으면 안내 글, .mp4/.webm이면 영상, 그 밖(.webp/.gif/.jpg)은 움직이는 이미지. 이미지를 누르면 원본 크기로 열림
+const isVideo = src => /\.(mp4|webm)$/i.test(src);
+const mediaBody = m => !m.src ? m.label
+  : isVideo(m.src) ? `<video src="${m.src}" muted loop autoplay playsinline></video>`
+  : `<a href="${m.src}" target="_blank" rel="noopener"><img src="${m.src}" alt="${m.alt || ''}" loading="lazy"></a>`;
+const media = m => m ? `<figure class="media${m.tall ? ' tall' : ''}${m.src ? ' has' : ''}">${mediaBody(m)}${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>` : '';
 
 // 탭별 내용
 const VIEW = {
@@ -374,11 +449,11 @@ const VIEW = {
     <div class="credit"><b>팀원 · 외부 담당</b><br>${p.credit}</div>
     <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>`,
   stages: p => p.stages.map(s => `
-    <div class="stage"><div>
+    <div class="stage${s.media && s.media.src ? ' wide' : ''}"><div>
       <h4>${s.t}</h4><div class="sub">${s.s}</div><p>${s.d}</p>
       <ul>${s.li.map(l => `<li>${l}</li>`).join('')}</ul>
       <div class="tags">${s.g.map(g => `<span>${g}</span>`).join('')}</div></div>
-      ${s.media ? media({ label: s.media }) : '<div></div>'}
+      ${s.media ? media(typeof s.media === 'string' ? { label: s.media } : s.media) : '<div></div>'}
       ${s.code ? `<pre><code>${esc(s.code)}</code></pre>` : ''}
     </div>`).join(''),
   cases: p => p.cases.map(c => `
