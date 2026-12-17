@@ -216,6 +216,13 @@ pre .k{color:#8ec0e4}
 .code-cap{font-size:13px;color:var(--dim);margin-top:16px;font-family:var(--mono)}
 .why{font-size:14px;color:var(--dim);margin-top:10px}
 .why b{color:var(--text)}
+/* 만든 것 항목 안의 플레이 클립(Unity 에디터 녹화, 움직이는 WebP). 누르면 원본 크기로 열림 */
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 4px}
+.clip{margin:0}
+.clip a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
+.clip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.clip a:hover img{opacity:.92}
+.clip figcaption{font-size:12.5px;color:var(--dim);margin-top:5px}
 
 /* 오류 해결: 문제 → 설계 → 해결 단계 */
 .steps{list-style:none;position:relative;margin-top:4px}
@@ -840,6 +847,10 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
     <span class="k">return</span> candidates[candidates.Count - 1];
 }</code></pre>
               <p class="why"><b>왜 이렇게 만들었나</b>: 패턴 조건과 수치가 기획 단계에서 자주 바뀌었습니다. 수치를 SO에 두니 밸런스 조정은 에셋 수정으로, 새 패턴은 SO 하나 추가로 끝났습니다.</p>
+              <div class="clips">
+                <figure class="clip"><a href="assets/lumen/spider-intro.webp" target="_blank" rel="noopener"><img src="assets/lumen/spider-intro.webp" alt="거미 엘리트가 거미줄을 타고 내려와 포효한 뒤 이름 소개가 뜨는 등장 컷씬" loading="lazy"></a><figcaption>거미 엘리트 등장 컷씬 · 포효 · 소개 이미지 · 이름 배너</figcaption></figure>
+                <figure class="clip"><a href="assets/lumen/elite-hud-kill.webp" target="_blank" rel="noopener"><img src="assets/lumen/elite-hud-kill.webp" alt="거미 엘리트에게 빛 스택을 쌓고 어둠 공격으로 처치하는 장면, 하단 보스 체력바에 스택 칸이 채워짐" loading="lazy"></a><figcaption>보스 체력바의 빛 스택 칸 → 처치 · 사망 연출</figcaption></figure>
+              </div>
               <div class="files">EliteAttackPatternSO.cs · JumpSlamPatternSO.cs · WebShotPatternSO.cs · SpiderLegGait.cs · SpiderPoseBlender.cs · SpiderCliffClimber.cs</div>
             </div>
           </details>
@@ -854,6 +865,10 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
                 <li>이벤트: <code>WaveStarted</code> · <code>RemainingMonsterChanged</code> · <code>AllWavesCleared</code></li>
                 <li>HUD는 이벤트만 구독해 남은 적 수와 배너를 갱신</li>
               </ul>
+              <div class="clips">
+                <figure class="clip"><a href="assets/lumen/stage-banner.webp" target="_blank" rel="noopener"><img src="assets/lumen/stage-banner.webp" alt="제 1 구역 잠든 숲 스테이지 배너와 웨이브 1/3 알림이 뜨는 장면" loading="lazy"></a><figcaption>스테이지 시작 배너 · 웨이브 알림</figcaption></figure>
+                <figure class="clip"><a href="assets/lumen/stage-clear.webp" target="_blank" rel="noopener"><img src="assets/lumen/stage-clear.webp" alt="남은 적 수가 CLEAR로 바뀌고 스테이지 클리어 배너가 뜨는 장면" loading="lazy"></a><figcaption>남은 적 CLEAR → 스테이지 클리어 배너</figcaption></figure>
+              </div>
               <div class="files">WaveController.cs · WaveSpawner.cs · StageWaveDataSO.cs · WaveRuleSO.cs · StageManager.cs</div>
             </div>
           </details>
@@ -868,6 +883,9 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
                 <li>배너 연출을 <code>IBannerFX</code> 인터페이스로 추상화해 연출만 교체</li>
                 <li>DOTween 연출 약 20종</li>
               </ul>
+              <div class="clips">
+                <figure class="clip"><a href="assets/lumen/augment-select.webp" target="_blank" rel="noopener"><img src="assets/lumen/augment-select.webp" alt="레벨업 시 마법진과 함께 증강 카드 3장이 펼쳐지고 하나를 고르는 장면" loading="lazy"></a><figcaption>증강 3택1 보드 등장 → 선택 (시간 정지 중에도 연출)</figcaption></figure>
+              </div>
               <div class="files">UIManager.cs · AugmentationManager.cs · EliteMonsterHUDManager.cs · IBannerFX.cs · UI/Effect/*FX.cs</div>
             </div>
           </details>
@@ -881,6 +899,9 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
                 <li>사운드 목록은 SO로 관리</li>
                 <li>몬스터·투사체·경험치 구슬에 오브젝트 풀 적용 (재사용 시 <code>OnSpawned</code>로 초기화)</li>
               </ul>
+              <div class="clips">
+                <figure class="clip"><a href="assets/lumen/light-burst.webp" target="_blank" rel="noopener"><img src="assets/lumen/light-burst.webp" alt="슬라임에 빛 공격으로 스택 6을 쌓은 뒤 어둠 모드 검 공격으로 빛 폭발을 일으키는 장면" loading="lazy"></a><figcaption>빛 공격 → 스택 x6 표시 → 어둠 공격 → 빛 폭발 VFX</figcaption></figure>
+              </div>
               <div class="files">MonsterFeedback.cs · MonsterSfxFeedback.cs · MonsterLightMark.cs · MonsterSfxSO.cs</div>
             </div>
           </details>
