@@ -513,6 +513,9 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
                 <li>무적 사유(<code>InvulnerabilityReason</code>)별로 관리해 대시·피격 무적이 서로 덮어쓰지 않음</li>
                 <li>대시는 충전식</li>
               </ul>
+              <div class="clips">
+                <figure class="clip"><a href="assets/shotgun/dash.webp" target="_blank" rel="noopener"><img src="assets/shotgun/dash.webp" alt="플레이어가 방 안을 이동하며 여러 방향으로 대시하고, 대시할 때마다 잔상과 먼지가 남는 장면" loading="lazy"></a><figcaption>이동 · 충전식 대시 · 대시 잔상</figcaption></figure>
+              </div>
               <div class="files">Player.cs · PlayerMotor.cs · PlayerDash.cs · PlayerInvulnerability.cs</div>
             </div>
           </details>
@@ -528,6 +531,9 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
                 <li><code>Fired</code>, <code>ReloadStarted</code>, <code>RecoilRequested</code> 등 이벤트로 사운드·VFX·카메라 연출과 분리</li>
                 <li>탄환 오브젝트 풀링</li>
               </ul>
+              <div class="clips">
+                <figure class="clip"><a href="assets/shotgun/shotgun-fire.webp" target="_blank" rel="noopener"><img src="assets/shotgun/shotgun-fire.webp" alt="고블린 무리에게 샷건을 쏴 펠릿과 피 튀김, 크리티컬 피격이 보이고, 탄창이 비면 오른쪽 탄약 HUD가 한 발씩 다시 채워지는 장면" loading="lazy"></a><figcaption>펠릿 히트스캔 · 크리티컬 · 피 튀김 → 한 발씩 재장전</figcaption></figure>
+              </div>
               <div class="files">PlayerWeapon.cs · HitscanPellet.cs · ShotContext.cs · ProjectTilePool.cs</div>
             </div>
           </details>
@@ -555,6 +561,9 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
                 <li>수류탄·섬광탄의 포물선 궤적과 타원형 폭발 범위 인디케이터</li>
                 <li>퀵슬롯 UI 연동</li>
               </ul>
+              <div class="clips">
+                <figure class="clip"><a href="assets/shotgun/grenade-flashbang.webp" target="_blank" rel="noopener"><img src="assets/shotgun/grenade-flashbang.webp" alt="퀵슬롯에서 수류탄을 골라 포물선 궤적과 폭발 범위를 보며 던지고, 이어 섬광탄으로 적을 기절시킨 뒤 샷건으로 처치하는 장면" loading="lazy"></a><figcaption>수류탄 · 섬광탄: 궤적과 폭발 범위 미리보기 → 기절 → 처치</figcaption></figure>
+              </div>
               <div class="files">ConsumableEffectService.cs · ThrowGrenade.cs · ExplosionIndicator.cs</div>
             </div>
           </details>
