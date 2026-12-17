@@ -116,6 +116,9 @@ header nav .logo{font-family:var(--mono);font-weight:700;color:var(--ink);margin
 .media .hint b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
 .media .hint code{font-size:11px}
 .media.round{border-radius:14px}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media.embed{border:0;padding:0;background:#000}
+.media.embed video{object-fit:contain}
 .pcard .media{border:0;border-bottom:1px solid var(--line)}
 
 /* ══ 4. 프로젝트 상세 ══ */
@@ -347,8 +350,8 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
     <div class="pcards">
       <a class="pcard" href="#shotgun">
         <div class="media">
-          <video src="assets/shotgun/card.mp4" muted loop autoplay playsinline onerror="this.remove()"></video>
-          <div class="hint"><b>대표 GIF/영상 자리</b><code>assets/shotgun/card.mp4</code></div>
+          <img src="https://i.ytimg.com/vi/0ae8h865IqM/hqdefault.jpg" alt="Shotgun And Run 티저 영상 한 장면" loading="lazy" onerror="this.remove()">
+          <div class="hint"><b>Shotgun And Run 티저</b></div>
         </div>
         <div class="body">
           <div class="kind">01 · 2D 탑뷰 샷건 익스트랙션 슈터</div>
@@ -361,8 +364,9 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
       </a>
       <a class="pcard" href="#lumen">
         <div class="media">
-          <video src="assets/lumen/card.mp4" muted loop autoplay playsinline onerror="this.remove()"></video>
-          <div class="hint"><b>대표 GIF/영상 자리</b><code>assets/lumen/card.mp4</code></div>
+          <!-- 티저 원본(97MB)이 커서 카드에는 티저 29초 장면을 사진으로 씀 -->
+          <img src="assets/lumen/poster.jpg" alt="Lumen 플레이 화면: 플레이어와 슬라임·비홀더·멧돼지" loading="lazy" onerror="this.remove()">
+          <div class="hint"><b>Lumen 티저</b></div>
         </div>
         <div class="body">
           <div class="kind">02 · 3D 로그라이트 액션</div>
@@ -391,7 +395,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
       </div>
       <div class="btns">
         <a class="btn" href="https://github.com/GA1-Team-Project/2d-team04" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="#" aria-disabled="true">플레이 영상 <span class="todo">TODO</span></a>
+        <a class="btn" href="https://www.youtube.com/watch?v=0ae8h865IqM" target="_blank" rel="noopener">티저 영상 (YouTube)</a>
         <a class="btn" href="#" aria-disabled="true">빌드 다운로드 <span class="todo">TODO</span></a>
       </div>
     </div>
@@ -400,12 +404,10 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
       <a href="#shotgun-tldr">한눈에</a><a href="#shotgun-contrib">기여 범위</a><a href="#shotgun-systems">핵심 구현</a><a href="#shotgun-code">대표 코드</a><a href="#shotgun-cases">문제 해결</a><a href="#shotgun-retro">회고</a>
     </nav>
 
-    <!-- 대표 플레이 영상 (30초~1분 권장) -->
-    <div class="media round">
-      <video src="assets/shotgun/main.mp4" controls muted playsinline preload="metadata" onerror="this.remove()"></video>
-      <div class="hint"><b>대표 플레이 영상 자리 (30초~1분)</b>
-        <code>assets/shotgun/main.mp4</code><br>
-        후보: Recordings/9분 웨이브 전투, 섬광탄, 수류탄.mp4 · 무기 강화.mp4 · 의무실 전투, 아드레날린.mp4</div>
+    <!-- 티저 영상 (YouTube) -->
+    <div class="media round embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/0ae8h865IqM?rel=0" title="Shotgun And Run 티저 영상" loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
 
     <dl class="facts">
@@ -636,7 +638,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
       </div>
       <div class="btns">
         <a class="btn" href="https://github.com/GA1-3DTeam-Project-5/3d-team05" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="#" aria-disabled="true">플레이 영상 <span class="todo">TODO</span></a>
+        <a class="btn" href="#lumen-teaser">티저 영상</a>
         <a class="btn" href="#" aria-disabled="true">빌드 다운로드 <span class="todo">TODO</span></a>
       </div>
     </div>
@@ -645,11 +647,10 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:24px}
       <a href="#lumen-tldr">한눈에</a><a href="#lumen-contrib">기여 범위</a><a href="#lumen-systems">핵심 구현</a><a href="#lumen-code">대표 코드</a><a href="#lumen-cases">문제 해결</a><a href="#lumen-retro">회고</a>
     </nav>
 
-    <div class="media round">
-      <video src="assets/lumen/main.mp4" controls muted playsinline preload="metadata" onerror="this.remove()"></video>
-      <div class="hint"><b>대표 플레이 영상 자리 (30초~1분)</b>
-        <code>assets/lumen/main.mp4</code><br>
-        후보: Recordings/MonsterAttack_*.mp4 (몬스터 3종 공격) · AugmentSelect.mp4 · 1128(4)-1.mp4</div>
+    <!-- 티저 영상 (인트로 + 티저) -->
+    <div class="media round embed" id="lumen-teaser">
+      <video src="assets/lumen/main.mp4" poster="assets/lumen/poster.jpg" controls playsinline preload="none" aria-label="Lumen 인트로와 티저 영상" onerror="this.remove()"></video>
+      <div class="hint"><b>Lumen 티저</b><code>assets/lumen/main.mp4</code></div>
     </div>
 
     <dl class="facts">
