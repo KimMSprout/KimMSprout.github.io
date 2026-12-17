@@ -1,1 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김민석 | Unity 클라이언트 프로그래머</title>
+<meta name="description" content="Unity 클라이언트 프로그래머 포트폴리오">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ══ 색과 글꼴 ══ */
+:root{
+  --bg:#14110f; --panel:#1d1916; --line:#3a322b; --text:#efe7dc; --dim:#a8998a;
+  --accent:#e8a25c; --accent2:#7cc4a4; --todo:#ff6b6b;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.7 Pretendard,system-ui,sans-serif;word-break:keep-all}
+a{color:inherit}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.85em;background:#2a2420;padding:.1em .4em;border-radius:4px;color:var(--accent)}
+section{max-width:1080px;margin:0 auto;padding:96px 24px 0}
+h2.sec{font-size:13px;letter-spacing:.2em;color:var(--accent);font-family:var(--mono);margin-bottom:24px}
+h2.sec::before{content:'■ '}
+.todo{color:var(--todo);font-family:var(--mono);font-size:.85em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;font-family:var(--mono);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--dim)}
 
+/* ══ 시작 화면 (아무 키나 누르면 건너뜀) ══ */
+#intro{position:fixed;inset:0;background:var(--bg);z-index:50;display:grid;place-items:center;text-align:center;transition:opacity .4s}
+#intro.off{opacity:0;pointer-events:none}
+#intro b{display:block;font-size:44px;letter-spacing:.05em}
+#intro small{font-family:var(--mono);color:var(--dim);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ══ 상단 메뉴 ══ */
+header{position:sticky;top:0;z-index:10;background:rgba(20,17,15,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header nav{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;gap:20px;align-items:center;font-size:14px}
+header nav a{text-decoration:none;color:var(--dim)}
+header nav a:hover{color:var(--text)}
+header nav .logo{font-family:var(--mono);color:var(--accent);margin-right:auto}
+
+/* ══ 히어로 ══ */
+#hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding-top:0}
+#hero .role{font-family:var(--mono);color:var(--dim)}
+#hero h1{font-size:clamp(48px,9vw,96px);line-height:1.1;margin:8px 0}
+#hero .tagline{font-family:var(--mono);font-size:20px;color:var(--accent);letter-spacing:.1em}
+#hero p.lead{max-width:640px;margin-top:20px;color:var(--dim)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{border:1px solid var(--line);padding:8px 16px;border-radius:8px;text-decoration:none;font-size:14px}
+.btn.main{background:var(--accent);color:#1a120a;border-color:var(--accent);font-weight:700}
+.now{margin-top:48px;font-family:var(--mono);font-size:13px;color:var(--dim)}
+.now a{color:var(--accent2)}
+
+/* ══ 소개: 번호 붙은 역량 묶음 ══ */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.skill .no{font-family:var(--mono);color:var(--accent);font-size:13px}
+.skill h3{font-size:17px;margin:4px 0 10px}
+.skill li{list-style:none;color:var(--dim);font-size:14px}
+.skill li::before{content:'· '}
+.edu{margin-top:20px;color:var(--dim);font-size:14px}
+
+/* ══ 프로젝트 목록 카드 ══ */
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:border-color .2s,transform .2s}
+.card:hover,.card.on{border-color:var(--accent);transform:translateY(-2px)}
+.card .badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:8px;background:#2a2420;font-family:var(--mono);font-weight:700;color:var(--accent)}
+.card h3{margin:12px 0 4px}
+.card p{font-size:14px;color:var(--dim)}
+
+/* ══ 프로젝트 상세: 탭 ══ */
+#detail{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-margin-top:64px}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;color:var(--dim);font:14px var(--mono);padding:14px 20px;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.pane{padding:32px}
+.pane h3{font-size:26px}
+.pane h4{font-size:18px;margin:32px 0 8px}
+.pane p{margin:8px 0}
+
+/* 개요: 사실 정보 표 + 수치 */
+.facts{display:grid;grid-template-columns:90px 1fr;gap:6px 16px;margin:20px 0;font-size:14px}
+.facts dt{color:var(--dim);font-family:var(--mono)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{font-size:28px;font-family:var(--mono);color:var(--accent)}
+.stat small{display:block;color:var(--dim);font-size:12px}
+.credit{border-left:3px solid var(--accent2);padding:8px 14px;color:var(--dim);font-size:14px;margin:16px 0}
+.media{aspect-ratio:16/9;background:#2a2420;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--dim);font-size:13px;margin:16px 0;text-align:center;padding:8px}
+.media.tall{aspect-ratio:9/16;max-width:300px}
+.media video,.media img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+
+/* 구현: 단계 목록 */
+.stage{display:grid;grid-template-columns:1fr 280px;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.stage:first-of-type{border-top:0}
+.stage .sub{color:var(--dim);font-size:14px}
+.stage ul{margin:10px 0 0 18px;font-size:14px}
+.stage .media{margin:0}
+pre{background:#0f0d0b;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:13px;line-height:1.6;margin-top:12px;grid-column:1/-1}
+pre code{background:none;color:var(--text);padding:0}
+@media (max-width:760px){.stage{grid-template-columns:1fr}}
+
+/* 문제 · 해결 */
+.case{border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.case h4{margin-top:0}
+.case dl{display:grid;grid-template-columns:56px 1fr;gap:6px 12px;font-size:14px}
+.case dt{font-weight:700;color:var(--accent)}
+.metric{display:flex;gap:12px;align-items:center;font-family:var(--mono);margin-top:12px}
+.metric .from{color:var(--todo)} .metric .to{color:var(--accent2)}
+.metric small{color:var(--dim)}
+
+/* 회고: 개발 흐름 + 얻은 것 / 한계 / 다음 */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+.flow div{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.flow b{display:block;color:var(--accent);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cols>div{border:1px solid var(--line);border-radius:10px;padding:16px;font-size:14px}
+.cols h5{font-size:14px;color:var(--accent);font-family:var(--mono)}
+.cols ul{margin-left:18px}
+
+/* 로그 */
+.log{list-style:none;font-size:14px}
+.log li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.log span{font-family:var(--mono);color:var(--dim)}
+
+/* 에셋·AI 표 */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:400;font-family:var(--mono);font-size:12px}
+
+/* 연락 */
+#contact{text-align:center;padding-bottom:96px}
+#contact .over{font-family:var(--mono);color:var(--dim)}
+#contact h2{font-size:clamp(40px,7vw,72px);margin:8px 0}
+#contact .btns{justify-content:center}
+footer{text-align:center;color:var(--dim);font-size:12px;padding:24px;border-top:1px solid var(--line)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면: 아무 키나 클릭으로 닫힘. 동작 줄이기 설정이거나 주소에 #이 있으면 바로 닫힘 -->
+<div id="intro" aria-hidden="true">
+  <div><b>CAPYBARA.LOAD</b><small>PRESS ANY KEY</small></div>
+</div>
+
+<header>
+  <nav>
+    <a class="logo" href="#hero">KMS.DEV</a>
+    <a href="#about">소개</a>
+    <a href="#projects">프로젝트</a>
+    <a href="#assets">에셋·AI</a>
+    <a href="#contact">연락</a>
+  </nav>
+</header>
+
+<main>
+<!-- ══ 히어로: 직무 · 이름 · 한 줄 소개 · 바로가기 ══ -->
+<section id="hero">
+  <div class="role">// Game Client Programmer · Unity · C#</div>
+  <h1>김민석</h1>
+  <div class="tagline">TAP. BUILD. TEST.</div>
+  <p class="lead">
+    <!-- TODO: 나를 한 문장으로. "무엇을 만드는 사람인가 + 어떻게 일하는가" -->
+    누르는 순간의 손맛과, 그 뒤의 데이터를 함께 책임지는 Unity 클라이언트 개발자입니다.
+    규칙은 테스트로 고정하고, 매니저와 UI는 이벤트로 나눕니다.
+  </p>
+  <div class="btns">
+    <a class="btn main" href="#projects">프로젝트 보기</a>
+    <a class="btn" href="https://github.com/KimMSprout" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="#">플레이 영상 <span class="todo">TODO</span></a>
+    <a class="btn" href="#">PDF <span class="todo">TODO</span></a>
+  </div>
+  <div class="now">▶ Now playing — <a href="#capybara">Capybara Clicker</a> · Scroll ↓</div>
+</section>
+
+<!-- ══ 소개: 번호 붙은 역량 묶음 + 기술 태그 + 학력 ══ -->
+<section id="about">
+  <h2 class="sec">소개</h2>
+  <div class="skills">
+    <div class="skill"><div class="no">01</div><h3>인게임 · 손맛</h3><ul>
+      <li>클릭 피드백 (IFeedback 조합)</li><li>대미지 플로터 · 이펙트 풀링</li><li>피버 모드 · 자동 공격</li></ul></div>
+    <div class="skill"><div class="no">02</div><h3>시스템 · 데이터</h3><ul>
+      <li>ScriptableObject · CSV 기획 데이터</li><li>업그레이드 · 재화 도메인</li><li>매니저 → 이벤트 → UI 분리</li></ul></div>
+    <div class="skill"><div class="no">03</div><h3>아웃게임 · 서버</h3><ul>
+      <li>이메일 로그인 · 회원가입</li><li>출석 · 룰렛 (하루 제한)</li><li>디바운스 자동 저장</li></ul></div>
+    <div class="skill"><div class="no">04</div><h3>품질 · 협업</h3><ul>
+      <li>Unity Test Framework 단위 테스트</li><li>.editorconfig · dotnet format 검사</li><li>Husky.Net 커밋 훅 · 커밋 규칙</li><li>AI 스펙 주도 개발 워크플로우</li></ul></div>
+  </div>
+  <div class="tags">
+    <span>Unity 6</span><span>C#</span><span>URP 2D</span><span>uGUI · TMP</span><span>Input System</span>
+    <span>ScriptableObject</span><span>LeanPool</span><span>Unity Test Framework</span><span>Git</span><span>Claude Code</span>
+  </div>
+  <p class="edu"><span class="todo">TODO</span> 학교 · 학과 (졸업 연월) · 자격증 · 어학</p>
+</section>
+
+<!-- ══ 프로젝트: 번호 카드 목록 → 누르면 아래 상세가 탭으로 열림 ══ -->
+<section id="projects">
+  <h2 class="sec">프로젝트</h2>
+  <div class="index" id="index"></div>
+  <div id="detail"><div class="tabs" id="tabs"></div><div class="pane" id="pane"></div></div>
+  <noscript><p>프로젝트 상세는 JavaScript가 켜져 있어야 보입니다.</p></noscript>
+</section>
+
+<!-- ══ 에셋 · AI 사용 내역: 프로젝트 데이터에서 자동 생성 ══ -->
+<section id="assets">
+  <h2 class="sec">에셋 · AI 사용 내역</h2>
+  <table><thead><tr><th>프로젝트</th><th>외부 에셋</th><th>AI 사용</th></tr></thead><tbody id="assetRows"></tbody></table>
+</section>
+
+<!-- ══ 연락 ══ -->
+<section id="contact">
+  <div class="over">// Game over? No —</div>
+  <h2>CONTINUE?</h2>
+  <p>함께 만들 게임이 있다면 연락 주세요.</p>
+  <div class="btns">
+    <a class="btn main" href="mailto:TODO">YES — 이메일 보내기</a>
+    <a class="btn" href="https://github.com/KimMSprout" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 김민석 · 성능 수치는 측정 환경을 각 항목에 적었습니다.</footer>
+
+<script>
+/* ══ 프로젝트 데이터 ══
+   프로젝트를 추가하려면 P 배열에 묶음 하나를 넣습니다. 카드, 탭, 에셋 표가 자동으로 생깁니다.
+   stages / cases / retro / log 가 없으면 그 탭은 숨겨집니다.
+   주소는 #<id> 또는 #<id>/<탭> (예: #capybara/cases) 로 바로 열 수 있습니다. */
+const P = [
+{
+  id: 'capybara', badge: 'CC', name: 'Capybara Clicker',
+  one: '세로 화면 2D 클리커 · 1인 개발',
+  facts: [
+    ['기간', '2026.12.02 — 진행 중'],
+    ['인원', '1인 <span class="todo">TODO: 팀이면 수정</span>'],
+    ['플랫폼', 'Mobile (세로 1080×2400)'],
+    ['엔진', 'Unity 6000.3 · URP 2D Renderer'],
+    ['역할', '기획 정리 · 클라이언트 전체 · 서버 연동 · 테스트'],
+    ['링크', '<a href="#">GitHub <span class="todo">TODO</span></a> · <a href="#">YouTube <span class="todo">TODO</span></a>'],
+  ],
+  lead: '카피바라를 눌러 골드를 벌고, 골드로 업그레이드를 사는 <b>세로 화면 클리커</b>입니다. 오리가 자동으로 공격하고, 피버·출석·룰렛이 반복 플레이를 만듭니다.',
+  body: [
+    '규칙이 있는 코드(재화, 업그레이드, 출석, 룰렛, 피버, 계정 검증)는 <b>Unity와 분리된 도메인 코드</b>로 두고 단위 테스트로 고정했습니다.',
+    '매니저는 UI를 모르게 하고, 데이터가 바뀌면 이벤트를 발생시켜 UI가 스스로 갱신하도록 구조를 잡았습니다.',
+  ],
+  media: { label: '대표 플레이 영상 자리 (세로 9:16)', tall: true },
+  credit: '<span class="todo">TODO</span> 직접 만들지 않은 것(스프라이트, 사운드, 폰트, 서버 API 등)과 출처를 여기에 적습니다.',
+  stats: [['163', '', 'Commits'], ['93', '', 'Game C# scripts'], ['173', '', 'Test cases'], ['5', ' 종', 'Upgrades'], ['7', ' 칸', 'Attendance']],
+  tags: ['Unity 6', 'C#', 'URP 2D', 'LeanPool', 'Unity Test Framework', 'Input System'],
+
+  /* 구현: 내가 만든 것. t 제목, s 부제, d 설명, li 핵심 항목, g 태그, code 코드 조각(선택), media 그림 자리(선택) */
+  stages: [
+    { t: '클릭 손맛 · 대미지 플로터', s: '누를 때마다 쌓이는 피드백 조합',
+      d: '카피바라를 누르면 여러 피드백 컴포넌트가 함께 재생됩니다. 대미지 숫자와 이펙트는 LeanPool로 재사용합니다.',
+      li: ['<code>IFeedback</code> 인터페이스로 흔들기·숫자·이펙트를 독립 컴포넌트로 분리', '<code>Pointer.current</code> 기반 입력 (신형 Input System)', '대미지 플로터·이펙트 LeanPool 풀링 — <span class="todo">TODO: GC 측정값</span>'],
+      g: ['Interface', 'Object Pooling', 'Input System'], media: '클릭 연출 GIF 자리' },
+    { t: '업그레이드 5종 · 기획 데이터', s: '값은 에셋에, 규칙은 코드에',
+      d: '<span class="todo">TODO</span> 업그레이드 비용·효과 공식과 데이터 흐름(CSV → ScriptableObject → 도메인)을 적습니다.',
+      li: ['<code>UpgradeType</code> · <code>UpgradeSpec</code>', '<code>ClickPower</code> · <code>AutoPower</code> 계산', '큰 숫자 표기 (<code>Core/Number</code>)'],
+      g: ['ScriptableObject', 'CSV', 'Domain'], media: '업그레이드 UI 스크린샷 자리' },
+    { t: '매니저 → 이벤트 → UI', s: '매니저는 UI를 모른다',
+      d: '매니저는 데이터만 바꾸고 <code>event Action</code>을 발생시킵니다. UI는 Start에서 구독하고 첫 값을 그린 뒤, 이벤트가 올 때만 갱신합니다.',
+      li: ['<code>SingletonBehaviour&lt;T&gt;</code> 공용 싱글톤', '<code>OnCurrencyChanged</code> 같은 변경 이벤트', 'Update에서 매 프레임 다시 그리지 않음'],
+      g: ['Observer', 'Singleton'],
+      code: `// TODO: 실제 코드로 교체 — 매니저 이벤트와 UI 구독 예시
+public class GameManager : SingletonBehaviour<GameManager>
+{
+    public event Action OnCurrencyChanged;
+}` },
+    { t: '계정 · 출석 · 룰렛 · 피버', s: '아웃게임 루프',
+      d: '이메일 로그인·회원가입, 7칸 출석체크, 하루 3번 룰렛, 피버 게이지를 만들었습니다.',
+      li: ['이메일·비밀번호 규칙을 Specification으로 검증', '출석 보상 JSON 파싱', '룰렛 일일 횟수 제한', '<span class="todo">TODO: 화면별 핵심 한 줄</span>'],
+      g: ['Specification', 'JSON', 'uGUI'], media: '출석 팝업 · 룰렛 GIF 자리' },
+    { t: '게임 서버 저장', s: '바뀐 것만, 쉬었다가, 중요한 건 바로',
+      d: '로그인 응답의 액세스 토큰으로 플레이어 데이터를 불러오고 저장합니다.',
+      li: ['마지막 변경 뒤 <b>3초 쉬면</b> 자동 저장 (디바운스)', '<b>Gem</b>이 바뀌면 기다리지 않고 바로 저장', '데이터를 불러온 뒤에만 자동 저장 시작'],
+      g: ['REST', 'async/await', 'Debounce'] },
+    { t: '규칙 자동화 · 커밋 훅', s: '스타일과 커밋 형식을 사람이 아닌 훅이 검사',
+      d: '<code>.editorconfig</code> 규칙을 <code>dotnet format</code>으로 검사하는 전용 프로젝트를 두고, Husky.Net pre-commit·commit-msg 훅으로 강제했습니다.',
+      li: ['커밋 타입 비율: feat 63 · docs 24 · chore 20 · test 17 · asset 12 · refactor 12 · fix 11', '<span class="todo">TODO: 훅이 막아 준 사례 한 줄</span>'],
+      g: ['dotnet format', 'Husky.Net', 'Git'] },
+  ],
+
+  /* 문제 · 해결: 문제 → 원인 → 해결 → 검증. 수치가 있으면 metric: [전, 후, 단위·측정 환경] */
+  cases: [
+    { t: '로그인 전에 자동 저장이 돌아 NullReferenceException',
+      problem: '게임 시작 직후 콘솔에 <code>NullReferenceException</code>이 찍혔습니다.',
+      cause: '자동 저장을 <code>Start</code>에서 시작해, 로그인 전 저장소가 <code>null</code>인 상태로 <code>SaveIfIdleAsync</code>가 불렸습니다.',
+      fix: '<code>LoadAsync</code>가 끝난 뒤에 자동 저장을 한 번만 시작하도록 순서를 옮겼습니다. (커밋 <code>cc43a00</code>)',
+      verify: '<span class="todo">TODO: 재현 테스트 또는 확인 방법</span>' },
+    { t: '<span class="todo">TODO</span> 성능 문제 한 건 (예: 연타 시 GC 스파이크)',
+      problem: '<span class="todo">증상</span>', cause: '<span class="todo">Profiler로 찾은 원인</span>',
+      fix: '<span class="todo">해결</span>', verify: '<span class="todo">같은 조건 재측정</span>',
+      metric: ['?? KB/frame', '?? KB/frame', 'GC Alloc · Editor 기준'] },
+  ],
+
+  /* 회고: 개발 흐름 + 얻은 것 / 한계 / 다음 계획 */
+  retro: {
+    flow: [
+      ['기획 → 스펙', '<code>feature-planner</code>로 인터뷰해 spec-fixed.md 확정'],
+      ['구조 결정', 'adr.md에 선택지와 이유 기록'],
+      ['작업 분할', 'task.md를 수직 슬라이스로'],
+      ['Red → Green', '테스트 먼저, 구현은 그다음'],
+      ['완료 검증', '<code>ac-verifier</code>가 완료 조건을 코드와 대조'],
+    ],
+    cols: [
+      ['+ 얻은 것', ['<span class="todo">TODO</span>']],
+      ['− 한계', ['<span class="todo">TODO</span>', '성능 수치가 아직 에디터 기준']],
+      ['→ 다음 계획', ['<span class="todo">TODO</span>', '실기기 측정', 'CI에서 테스트 자동 실행']],
+    ],
+  },
+
+  log: [
+    ['12.02', '프로젝트 시작 · 씬과 폴더 구조'],
+    ['<span class="todo">..</span>', '<span class="todo">TODO: 주요 이정표 (git log 참고)</span>'],
+    ['12.17', '플레이어 데이터 서버 저장 · 자동 저장'],
+  ],
+
+  assets: '<span class="todo">TODO</span> LeanPool, 폰트(LilitaOne, ONE 모바일POP), 스프라이트 출처',
+  ai: 'Claude Code — 스펙·구조 결정 문서 작성 보조, 구현 보조. 설계 결정과 코드 검토는 직접 <span class="todo">TODO: 확인</span>',
+},
+
+/* ── 두 번째 프로젝트 틀: 복사해서 채웁니다 ── */
+{
+  id: 'project2', badge: 'P2', name: '프로젝트 2',
+  one: '<span class="todo">TODO</span> 장르 · 인원',
+  facts: [['기간', '<span class="todo">TODO</span>'], ['인원', '<span class="todo">TODO</span>'], ['역할', '<span class="todo">TODO</span>'], ['링크', '<span class="todo">TODO</span>']],
+  lead: '<span class="todo">TODO</span> 한 문단 요약',
+  body: [], credit: '<span class="todo">TODO</span> 팀원 담당',
+  media: { label: '대표 화면 자리' }, stats: [], tags: [],
+  assets: '<span class="todo">TODO</span>', ai: '<span class="todo">TODO</span>',
+},
+];
+
+/* ══ 화면 그리기 ══ */
+const $ = s => document.querySelector(s);
+const TABS = [['overview', '개요'], ['stages', '구현'], ['cases', '문제 · 해결'], ['retro', '회고'], ['log', '로그']];
+let cur = 0, tab = 'overview';
+
+// 해당 탭에 내용이 있는지 확인 (배열은 비어 있지 않아야 함)
+const has = (p, t) => t === 'overview' || (p[t] && (Array.isArray(p[t]) ? p[t].length > 0 : true));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const media = m => m ? `<div class="media${m.tall ? ' tall' : ''}">${m.src ? `<video src="${m.src}" muted loop autoplay playsinline></video>` : m.label}</div>` : '';
+
+// 탭별 내용
+const VIEW = {
+  overview: p => `
+    <h3>${p.name}</h3>
+    <dl class="facts">${p.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <p>${p.lead}</p>${p.body.map(b => `<p>${b}</p>`).join('')}
+    ${p.stats.length ? `<div class="stats">${p.stats.map(([n, u, l]) => `<div class="stat"><b>${n}</b>${u}<small>${l}</small></div>`).join('')}</div>` : ''}
+    ${media(p.media)}
+    <div class="credit"><b>팀원 · 외부 담당</b><br>${p.credit}</div>
+    <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>`,
+  stages: p => p.stages.map(s => `
+    <div class="stage"><div>
+      <h4>${s.t}</h4><div class="sub">${s.s}</div><p>${s.d}</p>
+      <ul>${s.li.map(l => `<li>${l}</li>`).join('')}</ul>
+      <div class="tags">${s.g.map(g => `<span>${g}</span>`).join('')}</div></div>
+      ${s.media ? media({ label: s.media }) : '<div></div>'}
+      ${s.code ? `<pre><code>${esc(s.code)}</code></pre>` : ''}
+    </div>`).join(''),
+  cases: p => p.cases.map(c => `
+    <div class="case"><h4>${c.t}</h4><dl>
+      <dt>문제</dt><dd>${c.problem}</dd><dt>원인</dt><dd>${c.cause}</dd>
+      <dt>해결</dt><dd>${c.fix}</dd><dt>검증</dt><dd>${c.verify}</dd></dl>
+      ${c.metric ? `<div class="metric"><span class="from">${c.metric[0]}</span>→<span class="to">${c.metric[1]}</span><small>${c.metric[2]}</small></div>` : ''}
+    </div>`).join(''),
+  retro: p => `
+    <h4>개발 흐름</h4><div class="flow">${p.retro.flow.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
+    <h4>한계와 다음 계획</h4><div class="cols">${p.retro.cols.map(([h, li]) => `<div><h5>${h}</h5><ul>${li.map(l => `<li>${l}</li>`).join('')}</ul></div>`).join('')}</div>`,
+  log: p => `<ul class="log">${p.log.map(([d, t]) => `<li><span>${d}</span>${t}</li>`).join('')}</ul>`,
+};
+
+function render()
+{
+  // 1. 카드 선택 표시
+  document.querySelectorAll('.card').forEach((c, i) => c.classList.toggle('on', i === cur));
+  // 2. 내용이 있는 탭만 그림
+  const p = P[cur];
+  $('#tabs').innerHTML = TABS.filter(([t]) => has(p, t))
+    .map(([t, l]) => `<button class="${t === tab ? 'on' : ''}" data-t="${t}">${l}</button>`).join('');
+  // 3. 탭 내용
+  $('#pane').innerHTML = VIEW[tab](p);
+}
+
+function pick(i, t = 'overview', scroll = false)
+{
+  // 1. 프로젝트와 탭 고르기 (내용 없는 탭이면 개요로)
+  cur = i;
+  tab = has(P[i], t) ? t : 'overview';
+  // 2. 주소에 남겨 링크로 공유할 수 있게
+  history.replaceState(null, '', `#${P[i].id}${tab === 'overview' ? '' : '/' + tab}`);
+  // 3. 다시 그리고 필요하면 상세로 스크롤
+  render();
+  if (scroll) $('#detail').scrollIntoView({ block: 'start' });
+}
+
+// 카드 목록
+$('#index').innerHTML = P.map((p, i) => `
+  <button class="card" data-i="${i}"><span class="badge">${p.badge}</span>
+  <h3>${String(i + 1).padStart(2, '0')}. ${p.name}</h3><p>${p.one}</p></button>`).join('');
+$('#index').onclick = e => { const c = e.target.closest('.card'); if (c) pick(+c.dataset.i, 'overview', true); };
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) pick(cur, b.dataset.t); };
+
+// 에셋 · AI 표
+$('#assetRows').innerHTML = P.map(p => `<tr><td>${p.name}</td><td>${p.assets}</td><td>${p.ai}</td></tr>`).join('');
+
+// 주소(#capybara/cases)로 들어오면 해당 프로젝트·탭을 엶
+function route()
+{
+  const [id, t] = location.hash.slice(1).split('/');
+  const i = P.findIndex(p => p.id === id);
+  if (i < 0) return false;
+  pick(i, t, true);
+  return true;
+}
+addEventListener('hashchange', route);
+if (!route()) render();
+
+// 시작 화면 닫기
+const intro = $('#intro');
+const closeIntro = () => intro.classList.add('off');
+if (matchMedia('(prefers-reduced-motion:reduce)').matches || location.hash) closeIntro();
+addEventListener('keydown', closeIntro, { once: true });
+intro.addEventListener('click', closeIntro);
+setTimeout(closeIntro, 1600);
+</script>
+</body>
+</html>
