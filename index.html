@@ -164,7 +164,46 @@ header nav .logo{font-family:var(--mono);font-weight:700;color:var(--accent);mar
 .flow span{background:var(--panel);border:1px solid var(--accent-soft);border-radius:8px;padding:6px 12px;font-size:14px}
 .flow span.hl{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .flow i{font-style:normal;color:var(--accent)}
-.flow-cap{font-size:13px;color:var(--dim)}
+
+/* 게임 루프: 위는 진행 순서, 아래는 되돌아가는 선
+   --a 돌아갈 단계 · --e 출발 단계+1 · --k 안쪽부터 센 줄 번호 · --n 줄 수 */
+.loop{margin:28px 0 20px}
+.loop-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto repeat(var(--n),36px);column-gap:32px;padding-bottom:14px}
+.step{grid-row:1;position:relative;border:1px solid var(--dim);border-radius:4px;padding:12px 14px;background:var(--panel)}
+.step.mine{border-top:4px solid var(--accent);padding-top:9px}
+.step b{display:block;font-size:16px;line-height:1.5}
+.step small{display:block;font-size:13px;line-height:1.5;color:var(--dim)}
+.step:nth-child(-n+3)::before{content:'';position:absolute;left:calc(100% + 4px);top:50%;width:22px;border-top:1.5px solid var(--dim)}
+.step:nth-child(-n+3)::after{content:'';position:absolute;left:calc(100% + 23px);top:50%;margin-top:-4px;border:5px solid transparent;border-right:0;border-left:7px solid var(--dim)}
+.back{--c:var(--accent);--in:calc(100% / (var(--e) - var(--a)) * (.74 - .12 * var(--k)));grid-row:2/span var(--k);grid-column:var(--a)/var(--e);position:relative}
+.back.lose{--c:var(--todo)}
+.back::before{content:'';position:absolute;top:6px;bottom:0;left:var(--in);right:var(--in);border:1.5px solid var(--c);border-top:0}
+.back.lose::before{border-style:dashed;border-top:0}
+.back::after{content:'';position:absolute;top:3px;left:var(--in);margin-left:-4px;border:5px solid transparent;border-top:0;border-bottom:7px solid var(--c)}
+.back span{position:absolute;bottom:0;left:50%;transform:translate(-50%,50%);background:var(--panel);padding:0 8px;font-size:13px;white-space:nowrap;color:var(--c)}
+.loop-notes{display:none}
+.loop figcaption{font-size:13px;color:var(--dim);margin-top:12px}
+.loop .key{margin-right:14px;color:var(--text)}
+.loop .key::before{content:'';display:inline-block;width:18px;height:4px;background:var(--accent);vertical-align:middle;margin-right:6px}
+/* 좁은 화면: 위에서 아래로 진행하고, 되돌아가는 선은 오른쪽. 선에는 번호만 달고 설명은 아래 목록에 */
+@media (max-width:860px){
+  .loop-grid{grid-template-columns:minmax(0,1fr) repeat(var(--n),28px);grid-template-rows:repeat(4,1fr);gap:28px 0;padding:0;max-width:480px}
+  .step{grid-column:1;display:flex;flex-direction:column;justify-content:center}
+  .step:nth-child(1){grid-row:1}.step:nth-child(2){grid-row:2}.step:nth-child(3){grid-row:3}.step:nth-child(4){grid-row:4}
+  .step:nth-child(-n+3)::before{left:50%;top:calc(100% + 4px);width:0;height:18px;border-top:0;border-left:1.5px solid var(--dim)}
+  .step:nth-child(-n+3)::after{left:50%;top:calc(100% + 19px);margin:0 0 0 -4px;border:5px solid transparent;border-bottom:0;border-top:7px solid var(--dim)}
+  .back{--in:calc(100% / (var(--e) - var(--a)) * (.74 - .18 * var(--k)));grid-column:2/span var(--k);grid-row:var(--a)/var(--e);counter-reset:line var(--k)}
+  .back::before,.back.lose::before{top:var(--in);bottom:var(--in);left:6px;right:14px;border-top:1.5px solid var(--c);border-left:0}
+  .back.lose::before{border-top-style:dashed}
+  .back::after{top:var(--in);left:3px;margin:-4px 0 0;border:5px solid transparent;border-left:0;border-right:7px solid var(--c)}
+  .back span{bottom:auto;left:auto;right:14px;top:50%;transform:translate(50%,-50%);padding:3px 0;font-size:0}
+  .back span::before,.loop-notes li::before{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--c);border-radius:50%;font:700 12px/1 var(--mono);color:var(--c)}
+  .back span::before{content:counter(line)}
+  .loop-notes{display:grid;gap:6px;list-style:none;counter-reset:note;margin-top:16px;font-size:14px;line-height:1.5}
+  .loop-notes li{--c:var(--accent);counter-increment:note;display:flex;gap:8px}
+  .loop-notes li.lose{--c:var(--todo)}
+  .loop-notes li::before{content:counter(note);flex:none}
+}
 
 /* 소제목 */
 h3.part{font-size:20px;margin:40px 0 14px;display:flex;align-items:center;gap:10px}
@@ -347,6 +386,7 @@ footer p{margin-top:16px}
         <li><a href="#strengths">핵심 역량</a>: 무엇을 할 수 있는지 5가지로 요약 (30초)</li>
         <li><a href="#shotgun-fix-1">Shotgun And Run 오류 해결 ①</a>: 조준 기하 버그를 원인까지 추적 (1분)</li>
         <li><a href="#lumen-built-2">Lumen 엘리트 몬스터 패턴</a>: 패턴을 데이터(SO)로 분리해 가중치로 고르는 구조 (1분)</li>
+        <li><a href="#ddalkkak-built-1">딸깍 게임 규칙과 화면 분리</a>: 봇이 엔딩까지 플레이해 밸런스를 확인하는 구조 (30초)</li>
       </ol>
     </div>
   </div>
@@ -477,10 +517,24 @@ footer p{margin-top:16px}
         <div><dt>플랫폼</dt><dd>PC (키보드·마우스)</dd></div>
       </dl>
 
-      <div class="flow" aria-label="게임 루프">
-        <span>스테이지 선택</span><i>→</i><span>방 탐색·전투</span><i>→</i><span>상자 루팅</span><i>→</i><span class="hl">탈출 포인트</span><i>→</i><span>쉘터에서 파츠 강화</span><i>↺</i>
-      </div>
-      <p class="flow-cap">게임 루프. 제한 시간을 넘기면 이동 속도 감소·체력 고정 페널티가 걸립니다.</p>
+      <figure class="loop" aria-label="게임 루프">
+        <div class="loop-grid" style="--n:3">
+          <div class="step mine"><b>쉘터</b><small>무기 파츠 강화, 소모품 준비</small></div>
+          <div class="step mine"><b>탐색 · 전투</b><small>방을 지키는 적과 싸움</small></div>
+          <div class="step"><b>상자 루팅</b><small>강화 재료 획득</small></div>
+          <div class="step"><b>탈출</b><small>3분 뒤 열리는 구역에서 10초 버티기</small></div>
+          <div class="back" style="--a:2;--e:4;--k:1"><span>다른 방으로</span></div>
+          <div class="back lose" style="--a:1;--e:4;--k:2"><span>도중에 사망: 재료를 모두 잃고 XP는 30%만</span></div>
+          <div class="back" style="--a:1;--e:5;--k:3"><span>탈출 성공: 재료를 모두 챙기고 XP 1.5배</span></div>
+        </div>
+        <!-- 좁은 화면에서만 보임: 선의 번호와 짝 -->
+        <ol class="loop-notes">
+          <li>다른 방으로</li>
+          <li class="lose">도중에 사망: 재료를 모두 잃고 XP는 30%만</li>
+          <li>탈출 성공: 재료를 모두 챙기고 XP 1.5배</li>
+        </ol>
+        <figcaption><span class="key">내가 맡은 부분</span> 12분을 넘기면 최대 체력이 절반으로, 이동 속도가 20% 줄어듭니다.</figcaption>
+      </figure>
 
       <div class="tldr">
         <div>
@@ -773,10 +827,24 @@ footer p{margin-top:16px}
         <div><dt>플랫폼</dt><dd>PC (Windows)</dd></div>
       </dl>
 
-      <div class="flow" aria-label="게임 루프">
-        <span>스테이지 1~3 (각 3웨이브)</span><i>→</i><span>레벨업 · 증강 3택1</span><i>→</i><span class="hl">보스</span><i>→</i><span>사망 시 영구 강화</span><i>↺</i>
-      </div>
-      <p class="flow-cap">게임 루프. 빛 공격으로 적에게 빛 스택(최대 6)을 쌓고, 어둠 공격으로 터뜨립니다.</p>
+      <figure class="loop" aria-label="게임 루프">
+        <div class="loop-grid" style="--n:3">
+          <div class="step mine"><b>웨이브 전투</b><small>빛 스택을 쌓고 어둠 공격으로 터뜨리기</small></div>
+          <div class="step mine"><b>증강 선택</b><small>레벨이 오르면 3장 중 1장</small></div>
+          <div class="step"><b>포탈</b><small>다음 구역으로 이동</small></div>
+          <div class="step"><b>보스</b><small>처치하면 엔딩</small></div>
+          <div class="back" style="--a:1;--e:3;--k:1"><span>웨이브 3번</span></div>
+          <div class="back" style="--a:1;--e:4;--k:2"><span>구역 3개</span></div>
+          <div class="back lose" style="--a:1;--e:5;--k:3"><span>도중에 사망: 영구 강화 1개를 고르고 1구역부터</span></div>
+        </div>
+        <!-- 좁은 화면에서만 보임: 선의 번호와 짝 -->
+        <ol class="loop-notes">
+          <li>웨이브 3번</li>
+          <li>구역 3개</li>
+          <li class="lose">도중에 사망: 영구 강화 1개를 고르고 1구역부터</li>
+        </ol>
+        <figcaption><span class="key">내가 맡은 부분</span> 증강은 죽으면 사라지고, 영구 강화는 다음 판에도 남습니다.</figcaption>
+      </figure>
 
       <div class="tldr">
         <div>
@@ -1087,10 +1155,22 @@ footer p{margin-top:16px}
         <div><dt>플랫폼</dt><dd>웹 (WebGL)</dd></div>
       </dl>
 
-      <div class="flow" aria-label="게임 루프">
-        <span>파일 부수기 (60초)</span><i>→</i><span>레벨업 · 증강 3택1</span><i>→</i><span>용량 확보</span><i>→</i><span>스킬 구매 · 프로그램 설치</span><i>→</i><span class="hl">다음 폴더</span><i>↺</i>
-      </div>
-      <p class="flow-cap">게임 루프. 100,000 MB를 모아 OS 업그레이드를 설치하면 엔딩입니다.</p>
+      <figure class="loop" aria-label="게임 루프">
+        <div class="loop-grid" style="--n:2">
+          <div class="step"><b>파일 부수기</b><small>60초 동안 클릭하거나 커서 올려 두기</small></div>
+          <div class="step"><b>증강 선택</b><small>레벨이 오르면 3장 중 1장, 이번 판만</small></div>
+          <div class="step"><b>용량 정산</b><small>부순 만큼 계정에 저장</small></div>
+          <div class="step"><b>성장</b><small>스킬 구매, 프로그램 설치</small></div>
+          <div class="back" style="--a:1;--e:3;--k:1"><span>시간 안에 반복</span></div>
+          <div class="back" style="--a:1;--e:5;--k:2"><span>더 단단하고 보상이 큰 폴더로</span></div>
+        </div>
+        <!-- 좁은 화면에서만 보임: 선의 번호와 짝 -->
+        <ol class="loop-notes">
+          <li>시간 안에 반복</li>
+          <li>더 단단하고 보상이 큰 폴더로</li>
+        </ol>
+        <figcaption>100,000 MB를 모아 OS 업그레이드를 설치하면 엔딩입니다.</figcaption>
+      </figure>
 
       <div class="tldr">
         <div>
