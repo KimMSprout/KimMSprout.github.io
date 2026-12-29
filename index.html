@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김민석 | Unity 게임 클라이언트 프로그래머</title>
-<meta name="description" content="Unity 게임 클라이언트 프로그래머 김민석의 포트폴리오. 2D 샷건 슈터 Shotgun And Run, 3D 로그라이트 액션 Lumen.">
+<meta name="description" content="Unity 게임 클라이언트 프로그래머 김민석의 포트폴리오. 2D 샷건 슈터 Shotgun And Run, 3D 로그라이트 액션 Lumen, 인크리멘탈 게임 딸깍.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -123,6 +123,8 @@ header nav .logo{font-family:var(--mono);font-weight:700;color:var(--accent);mar
 .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .media .hint b{display:block;color:var(--accent);font-size:14px;margin-bottom:4px}
 .media .hint code{font-size:11px}
+/* 16:9가 아닌 커버: 자르지 않고 전체를 보이고, 남는 곳은 커버 바탕색으로 채움 */
+.media img.whole{object-fit:contain;background:#007F7F}
 .media.round{border-radius:14px}
 .media.embed{border:0;padding:0;background:#000}
 .media.embed video{object-fit:contain}
@@ -228,6 +230,9 @@ pre .k{color:var(--mint)}
 .clip a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
 .clip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .clip a:hover img{opacity:.92}
+/* 여러 장면을 한 장에 담은 GIF: 한 줄에 하나씩, 자르지 않고 보임 */
+.clips.wide{grid-template-columns:1fr}
+.clips.wide img{height:auto;aspect-ratio:auto}
 .clip figcaption{font-size:12.5px;color:var(--dim);margin-top:5px}
 
 /* 오류 해결: 문제 → 설계 → 해결 단계 */
@@ -397,7 +402,7 @@ footer p{margin-top:16px}
   <div class="wrap">
     <div class="eyebrow">02 · PROJECTS</div>
     <h2 class="sec">프로젝트</h2>
-    <p class="sec-lead">카드를 누르면 아래에 해당 프로젝트가 열립니다. 두 프로젝트 모두 4인 팀, 약 3주 개발이며 2D에서는 <b>플레이어와 무기</b>를, 3D에서는 <b>몬스터와 전투 UI</b>를 맡았습니다.</p>
+    <p class="sec-lead">카드를 누르면 아래에 해당 프로젝트가 열립니다. 2D와 3D는 4인 팀으로 약 3주씩 만들었고, 2D에서는 <b>플레이어와 무기</b>를, 3D에서는 <b>몬스터와 전투 UI</b>를 맡았습니다. 딸깍은 3.5일 동안 <b>혼자</b> 만들었습니다.</p>
     <div class="pcards">
       <a class="pcard" href="#shotgun" data-project="shotgun">
         <div class="media">
@@ -425,6 +430,20 @@ footer p{margin-top:16px}
           <div class="meta">2026.11 – 12 · 4인 · Unity 6 (URP) · PC</div>
           <div class="mine"><b>담당</b> 몬스터 FSM, 일반 3종·엘리트 2종, 웨이브 진행, 전투 HUD·연출, 튜토리얼</div>
           <div class="tags"><span>FSM</span><span>NavMesh</span><span>Procedural IK</span><span>DOTween</span></div>
+          <div class="go">자세히 보기</div>
+        </div>
+      </a>
+      <a class="pcard" href="#ddalkkak" data-project="ddalkkak">
+        <div class="media">
+          <img class="whole" src="assets/ddalkkak/cover.png" alt="딸깍 커버: 커서가 파일을 부수고 강아지와 카드가 둘러싼 그림" loading="lazy" onerror="this.remove()">
+          <div class="hint"><b>딸깍 커버</b></div>
+        </div>
+        <div class="body">
+          <div class="kind">03 · 인크리멘탈 클리커</div>
+          <h3>딸깍</h3>
+          <div class="meta">2026.12 · 1인 · Unity 6 (URP) · 웹</div>
+          <div class="mine"><b>담당</b> 게임 전체. 판 시뮬레이션, 스킬트리, 서버 저장, 밸런스 봇</div>
+          <div class="tags"><span>Simulation</span><span>UniTask</span><span>Supabase</span><span>Unity Test Framework</span></div>
           <div class="go">자세히 보기</div>
         </div>
       </a>
@@ -1039,6 +1058,242 @@ footer p{margin-top:16px}
         </ul></div>
       </div>
     </article>
+
+    <!-- ══════════════ 프로젝트 03: 딸깍 ══════════════ -->
+    <article id="ddalkkak" class="project">
+      <div class="proj-head">
+        <div>
+          <div class="num">PROJECT 03 · 1인 개발</div>
+          <h2>딸깍</h2>
+          <p class="one">커서로 PC 속 파일을 부수고, 확보한 용량으로 성장하는 인크리멘탈 게임</p>
+        </div>
+        <div class="btns">
+          <a class="btn main" href="https://kim-minseok.itch.io/ddalkkak" target="_blank" rel="noopener">브라우저에서 플레이</a>
+          <a class="btn" href="https://github.com/KimMSprout/Ddalkkak" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.youtube.com/watch?v=zlMLNxW_X-w" target="_blank" rel="noopener">트레일러 (YouTube)</a>
+        </div>
+      </div>
+
+      <div class="media round embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/zlMLNxW_X-w?rel=0" title="딸깍 트레일러" loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <dl class="facts">
+        <div><dt>기간</dt><dd>2026.12.21 – 12.24 (3.5일)</dd></div>
+        <div><dt>인원</dt><dd>1인</dd></div>
+        <div><dt>내 역할</dt><dd>클라이언트 · DB</dd></div>
+        <div><dt>엔진</dt><dd>Unity 6000.3 · URP 2D</dd></div>
+        <div><dt>플랫폼</dt><dd>웹 (WebGL)</dd></div>
+      </dl>
+
+      <div class="flow" aria-label="게임 루프">
+        <span>파일 부수기 (60초)</span><i>→</i><span>레벨업 · 증강 3택1</span><i>→</i><span>용량 확보</span><i>→</i><span>스킬 구매 · 프로그램 설치</span><i>→</i><span class="hl">다음 폴더</span><i>↺</i>
+      </div>
+      <p class="flow-cap">게임 루프. 100,000 MB를 모아 OS 업그레이드를 설치하면 엔딩입니다.</p>
+
+      <div class="tldr">
+        <div>
+          <h3>// 한눈에 보기</h3>
+          <ul>
+            <li><b>게임 규칙과 화면을 분리</b>해, 화면 없이도 게임을 돌릴 수 있습니다.</li>
+            <li><b>스킬 46개와 증강 10종</b>을 데이터로 만들고 공식 하나로 계산합니다.</li>
+            <li>연결이 끊겨도 <b>판 결과를 보관했다가 다시 보냅니다.</b></li>
+            <li><b>봇이 엔딩까지 플레이</b>해 밸런스를 확인합니다.</li>
+          </ul>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>1.4초</b><small>봇이 1,002판을 도는 시간</small></div>
+          <div class="stat"><b>21판</b><small>엔딩까지 (봇 중앙값)</small></div>
+          <div class="stat"><b>56</b><small>스킬 46 · 증강 10</small></div>
+          <div class="stat"><b>53</b><small>단위 테스트</small></div>
+          <div class="note">1.4초는 개발 PC에서 .NET 10 릴리스 빌드로 봇 48명을 병렬로 돌려 잰 값</div>
+        </div>
+      </div>
+
+      <h3 class="part" id="ddalkkak-contrib">기여 범위</h3>
+      <div class="contrib">
+        <div class="me">
+          <h4>내가 만든 것</h4>
+          <ul>
+            <li>판 시뮬레이션: 파일 7종, 증강, 스킬 효과</li>
+            <li>스킬트리, 프로그램 설치, 엔딩</li>
+            <li>타격 연출과 화면 UI</li>
+            <li>로그인, 진행 저장, 기획 데이터 갱신</li>
+            <li>DB 테이블과 서버 함수</li>
+            <li>밸런스 봇과 단위 테스트</li>
+          </ul>
+        </div>
+        <div class="team">
+          <h4>가져다 쓴 것</h4>
+          <ul>
+            <li>UniTask, TextMesh Pro</li>
+            <li>Supabase (로그인, DB)</li>
+            <li>Galmuri 폰트</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabbar" role="tablist" aria-label="딸깍 상세">
+        <button role="tab" id="ddalkkak-tab-built" aria-controls="ddalkkak-built" aria-selected="true">만든 것 <span class="cnt">4</span></button>
+        <button role="tab" id="ddalkkak-tab-fixes" aria-controls="ddalkkak-fixes" aria-selected="false" tabindex="-1">문제 해결 <span class="cnt">3</span></button>
+        <div class="tools"><button type="button" data-toggle-all>모두 펼치기</button></div>
+      </div>
+
+      <!-- ── 탭 1: 만든 것 ── -->
+      <div class="panel on" id="ddalkkak-built" role="tabpanel" aria-labelledby="ddalkkak-tab-built">
+        <h3 class="nojs-title">만든 것</h3>
+        <p class="panel-lead">제목을 누르면 설계와 핵심 파일이 펼쳐집니다.</p>
+        <div class="list">
+          <details class="item" id="ddalkkak-built-1">
+            <summary><span class="no">01</span><span class="ttl">게임 규칙과 화면 분리</span><span class="arrow">▸</span>
+              <span class="sum">규칙은 Unity를 참조하지 않는 C# 코드에 두고, 화면은 입력을 넘기고 결과를 그리기만 합니다.</span></summary>
+            <div class="in">
+              <div class="flow"><span>마우스 입력</span><i>→</i><span class="hl">판 시뮬레이션</span><i>→</i><span>상태 · 이벤트</span><i>→</i><span>화면</span></div>
+              <ul>
+                <li>1/60초 고정 틱과 시드 난수를 써서, 시드와 입력이 같으면 결과도 같음</li>
+                <li>게임 화면, 밸런스 봇, 단위 테스트가 같은 코드를 사용</li>
+                <li>클릭 봇은 48번 모두 엔딩에 도달. 중앙값 21판, 약 53분 (목표 18~24판, 50~60분)</li>
+                <li>강한 타격의 짧은 멈춤은 화면에서만 처리해 판 결과에 영향이 없음</li>
+              </ul>
+              <div class="clips wide">
+                <figure class="clip"><a href="assets/ddalkkak/basic.gif" target="_blank" rel="noopener"><img src="assets/ddalkkak/basic.gif" width="1400" height="642" alt="커서로 파일을 부숴 용량을 얻는 장면과, 레벨이 올라 증강을 고르는 장면" loading="lazy"></a><figcaption>파일 부수기 · 증강 선택</figcaption></figure>
+              </div>
+              <div class="files">RunSimulation.cs · SeededRandom.cs · RunImpact.cs · CampaignSimulator.cs</div>
+            </div>
+          </details>
+
+          <details class="item" id="ddalkkak-built-2">
+            <summary><span class="no">02</span><span class="ttl">스킬과 증강 데이터</span><span class="arrow">▸</span>
+              <span class="sum">효과를 스탯, 연산, 값으로 정의하고 공식 하나로 계산합니다. (대표 코드)</span></summary>
+            <div class="in">
+              <ul>
+                <li>스킬 46개와 증강 10종이 스탯 23가지를 같은 방식으로 바꿈</li>
+                <li>있는 스탯으로 되는 효과는 데이터만 추가하고, 새 행동이 필요할 때만 코드를 작성</li>
+                <li>로그인할 때 기획 데이터 버전을 확인해, 바뀌었을 때만 내려받음</li>
+                <li>통신에 실패하면 저장해 둔 데이터나 빌드에 든 기본값을 사용</li>
+              </ul>
+              <div class="code-cap">Domain/Stat.cs</div>
+<pre><code><span class="c">// 최종값 = (기본값 + 더하기) × (1 + 퍼센트 합) × 곱하기</span>
+<span class="k">public double</span> Value =&gt; (_baseValue + _added) * (1 + _percent) * _multiplier;
+
+<span class="k">public</span> Stat Add(<span class="k">double</span> amount) =&gt; <span class="k">new</span> Stat(_baseValue, _added + amount, _percent, _multiplier);
+<span class="k">public</span> Stat AddPercent(<span class="k">double</span> ratio) =&gt; <span class="k">new</span> Stat(_baseValue, _added, _percent + ratio, _multiplier);
+<span class="k">public</span> Stat Multiply(<span class="k">double</span> factor) =&gt; <span class="k">new</span> Stat(_baseValue, _added, _percent, _multiplier * factor);</code></pre>
+              <p class="why"><b>왜 이렇게 만들었나</b>: 성장 요소가 많아서 효과마다 코드를 따로 쓰면 계산 순서가 꼬이기 쉽습니다. 공식을 먼저 정해 두니 스킬이 늘어도 계산 코드는 고치지 않았습니다.</p>
+              <div class="clips wide">
+                <figure class="clip"><a href="assets/ddalkkak/growth.gif" target="_blank" rel="noopener"><img src="assets/ddalkkak/growth.gif" width="1400" height="583" alt="스킬트리에서 노드를 사고, 프로그램을 설치하고, OS 업그레이드로 엔딩에 도달하는 장면" loading="lazy"></a><figcaption>스킬트리 · 프로그램 설치 · OS 업그레이드</figcaption></figure>
+                <figure class="clip"><a href="assets/ddalkkak/skills.gif" target="_blank" rel="noopener"><img src="assets/ddalkkak/skills.gif" width="1400" height="1124" alt="길잡이 강아지, 지뢰 찾기, 카드 폭포, 디스크 조각 모음, 휴지통 블랙홀, 블루 스크린 스킬이 발동하는 장면" loading="lazy"></a><figcaption>새 행동을 코드로 추가한 스킬 6개</figcaption></figure>
+              </div>
+              <div class="files">Stat.cs · StatSheet.cs · MasterData.cs · SupabaseMasterDataSource.cs</div>
+            </div>
+          </details>
+
+          <details class="item" id="ddalkkak-built-3">
+            <summary><span class="no">03</span><span class="ttl">서버 연동</span><span class="arrow">▸</span>
+              <span class="sum">Supabase로 로그인, 저장, 구매를 처리합니다. 비용과 해금 조건은 서버가 확인합니다.</span></summary>
+            <div class="in">
+              <ul>
+                <li>구매와 정산은 PostgreSQL 함수로만 처리. 유저는 자기 데이터를 읽을 수만 있음</li>
+                <li>로그인 토큰이 만료되면 갱신한 뒤 같은 요청을 한 번 더 보냄</li>
+                <li>서버가 거절한 판은 다시 보내지 않음</li>
+                <li>접속 코드를 인터페이스로 나눠, 에디터에서는 가짜 서버로 인터넷 없이 플레이</li>
+              </ul>
+              <div class="files">SupabaseClient.cs · SupabaseProgressBackend.cs · LocalMockBackend.cs · player_progress.sql</div>
+            </div>
+          </details>
+
+          <details class="item" id="ddalkkak-built-4">
+            <summary><span class="no">04</span><span class="ttl">구조 규칙 검사</span><span class="arrow">▸</span>
+              <span class="sum">규칙을 어긴 코드는 컴파일, 편집 훅, 테스트에서 걸립니다.</span></summary>
+            <div class="in">
+              <p>구현에 Claude Code를 함께 썼습니다. 빠르게 만들어도 구조가 무너지지 않도록 검사부터 만들었습니다.</p>
+              <ul>
+                <li>코드를 다섯 레이어로 나누고 asmdef로 참조 방향을 고정</li>
+                <li>게임 규칙 레이어에 Unity 코드를 넣으려고 하면 편집 훅이 저장 전에 막음</li>
+                <li>레이어 구조와 코딩 규칙은 <code>CLAUDE.md</code>에 정리</li>
+                <li>봇의 엔딩이 18~24판을 벗어나면 테스트 실패</li>
+              </ul>
+              <div class="files">CLAUDE.md · guard_domain.py · BalanceTests.cs · RunSimulationTests.cs</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- ── 탭 2: 문제 해결 (문제 → 설계 → 해결) ── -->
+      <div class="panel" id="ddalkkak-fixes" role="tabpanel" aria-labelledby="ddalkkak-tab-fixes">
+        <h3 class="nojs-title">문제 해결</h3>
+        <p class="panel-lead">각 사례를 <b>문제 → 설계 → 해결</b> 순서로 정리했습니다. 해결 아래 커밋을 누르면 실제 변경 내용을 볼 수 있습니다.</p>
+        <div class="list">
+          <details class="item" id="ddalkkak-fix-1">
+            <summary><span class="no">01</span><span class="ttl">판이 끝날 때 연결이 끊기면 보상을 잃음</span><span class="arrow">▸</span>
+              <span class="sum">서버 · 결과 보관과 중복 정산 방지</span></summary>
+            <div class="in">
+              <ol class="steps">
+                <li class="p"><span class="dot">1</span><h5>문제</h5>
+                  <p>판 결과를 서버로 바로 보내기만 하면, 그 순간 연결이 끊겼을 때 보상이 사라집니다. 실패했을 때 다시 보내기만 하면 같은 판이 두 번 정산될 수 있습니다.</p></li>
+                <li class="d"><span class="dot">2</span><h5>설계</h5>
+                  <p><b>기기에 먼저 저장하고 서버로 보낸 뒤, 저장이 확인되면 지우기로</b> 했습니다. 판마다 고유 ID를 붙여 서버가 이미 정산한 판을 구분하게 했습니다.</p>
+                  <div class="flow"><span>기기에 저장</span><i>→</i><span>서버로 전송</span><i>→</i><span>저장 확인 후 삭제</span></div></li>
+                <li class="f"><span class="dot">3</span><h5>해결</h5>
+                  <p>보내지 못한 판은 게임을 껐다 켜도 남고, 다음 요청 전에 먼저 보냅니다. 같은 판을 두 번 보내도 보상은 한 번만 들어옵니다. 재시작 후 다시 보내는 경우까지 테스트로 확인했습니다.</p>
+                  <a class="commit" href="https://github.com/KimMSprout/Ddalkkak/commit/51bce26" target="_blank" rel="noopener">commit 51bce26</a>
+                  <a class="commit" href="https://github.com/KimMSprout/Ddalkkak/commit/4cd9566" target="_blank" rel="noopener">commit 4cd9566</a></li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="item" id="ddalkkak-fix-2">
+            <summary><span class="no">02</span><span class="ttl">스킬 6개만 찍어도 다음 폴더의 파일이 한 번에 부서짐</span><span class="arrow">▸</span>
+              <span class="sum">밸런스 · 피해 배율과 파일 체력</span></summary>
+            <div class="in">
+              <ol class="steps">
+                <li class="p"><span class="dot">1</span><h5>문제</h5>
+                  <p>클릭 스킬 6개만 찍으면 두 번째 폴더인 다운로드의 일반 파일이 클릭 한 번에 부서졌습니다. 새 폴더를 열어도 더 어려워지지 않았습니다.</p></li>
+                <li class="d"><span class="dot">2</span><h5>설계</h5>
+                  <p>피해 배율이 너무 크고 폴더 체력은 낮았습니다. <b>둘을 함께 조정하고, 엔딩까지 걸리는 판 수는 봇으로 확인</b>하기로 했습니다.</p></li>
+                <li class="f"><span class="dot">3</span><h5>해결</h5>
+                  <p>피해 배율을 ×2 / ×2.5 / ×4에서 ×1.5 / ×1.75 / ×2.5로 낮추고, 폴더 체력을 ×4에서 ×8로 올렸습니다. 이제 치명타가 없으면 세 번에 부서집니다. 봇의 엔딩도 목표 안에 있습니다.</p>
+                  <a class="commit" href="https://github.com/KimMSprout/Ddalkkak/commit/6f053e7" target="_blank" rel="noopener">commit 6f053e7</a></li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="item" id="ddalkkak-fix-3">
+            <summary><span class="no">03</span><span class="ttl">스킬을 많이 찍으면 블루 스크린이 잘 터지지 않음</span><span class="arrow">▸</span>
+              <span class="sum">스킬 발동 조건 · 강해질수록 채우기 어려운 조건</span></summary>
+            <div class="in">
+              <ol class="steps">
+                <li class="p"><span class="dot">1</span><h5>문제</h5>
+                  <p>블루 스크린은 파일을 100개 부수면 발동하지만, 화면에 파일이 6개 이상 있어야 했습니다. 스킬을 많이 찍으면 파일이 나오자마자 부서져 6개가 모이지 않았습니다.</p></li>
+                <li class="d"><span class="dot">2</span><h5>설계</h5>
+                  <p>조건을 없애면 빈 화면에서 터질 수 있습니다. 그래서 <b>조건은 두고 필요한 파일 수만 줄이기로</b> 했습니다.</p></li>
+                <li class="f"><span class="dot">3</span><h5>해결</h5>
+                  <p>필요한 파일 수를 6개에서 3개로 낮췄습니다. 이 값은 기획 데이터라서 코드를 고치지 않고 바꿨습니다.</p>
+                  <a class="commit" href="https://github.com/KimMSprout/Ddalkkak/commit/b66ac04" target="_blank" rel="noopener">commit b66ac04</a></li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <h3 class="part">회고</h3>
+      <div class="retro">
+        <div class="plus"><h4>+ 얻은 것</h4><ul>
+          <li>규칙을 화면과 나눠 두니 밸런스를 봇으로 확인할 수 있었습니다.</li>
+          <li>마감 당일에 스킬을 추가하면서도 기존 규칙이 깨지지 않았는지 테스트로 확인했습니다.</li>
+        </ul></div>
+        <div class="minus"><h4>− 한계</h4><ul>
+          <li>봇은 쉬지 않고 정확하게 클릭해서 사람보다 초반 진행이 빠릅니다.</li>
+          <li>서버는 보상의 상한만 확인하고, 실제 플레이 결과인지는 검사하지 않습니다.</li>
+          <li>화면 코드에는 자동 테스트가 없습니다.</li>
+        </ul></div>
+        <div class="next"><h4>→ 다음에는</h4><ul>
+          <li>사람이 플레이한 기록으로 밸런스 다시 맞추기</li>
+          <li>시드와 입력을 서버로 보내 판 결과 검사하기</li>
+        </ul></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1053,12 +1308,13 @@ footer p{margin-top:16px}
       <table>
         <thead><tr><th>분야</th><th>기술</th><th>어디서 썼나</th></tr></thead>
         <tbody>
-          <tr><td>엔진 · 언어</td><td>Unity 6 (URP 2D · 3D), C#</td><td>두 프로젝트 모두</td></tr>
+          <tr><td>엔진 · 언어</td><td>Unity 6 (URP 2D · 3D), C#</td><td>세 프로젝트 모두</td></tr>
           <tr><td>게임플레이</td><td>Input System, NavMesh(AI Navigation), Animator · 절차적 IK, Timeline</td><td>2D 플레이어 입력 · 3D 몬스터 이동과 등장 컷씬</td></tr>
-          <tr><td>구조</td><td>FSM, ScriptableObject 데이터, 이벤트 기반 분리, 오브젝트 풀링, asmdef 모듈 분리</td><td>3D 몬스터 · 2D 무기/강화</td></tr>
+          <tr><td>구조</td><td>FSM, ScriptableObject 데이터, 이벤트 기반 분리, 오브젝트 풀링, asmdef 모듈 분리</td><td>3D 몬스터 · 2D 무기/강화 · 딸깍 레이어 분리</td></tr>
           <tr><td>UI · 연출</td><td>uGUI, TextMeshPro, DOTween</td><td>3D 전투 HUD · 2D 퀵슬롯</td></tr>
           <tr><td>그래픽</td><td>URP 셰이더(HLSL), Decal, Rendering Layer</td><td>3D AoE 경고 표시 문제 해결</td></tr>
-          <tr><td>품질 · 협업</td><td>Unity Test Framework, Git(PR·브랜치), Husky.Net, dotnet format</td><td>2D 테스트 12케이스 · 두 프로젝트 커밋 규칙</td></tr>
+          <tr><td>품질 · 협업</td><td>Unity Test Framework, Git(PR·브랜치), Husky.Net, dotnet format</td><td>2D 테스트 12케이스 · 딸깍 테스트 53개 · 팀 프로젝트 커밋 규칙</td></tr>
+          <tr><td>서버 · DB</td><td>Supabase, PostgreSQL 함수, REST API, UniTask</td><td>딸깍 로그인 · 저장 · 구매</td></tr>
         </tbody>
       </table>
     </div>
@@ -1076,7 +1332,7 @@ footer p{margin-top:16px}
       <div>
         <h4>AI 기반 게임 클라이언트 개발 전문가 양성과정 (GA 1기)</h4>
         <div class="when"><span class="todo">TODO: 기간 · 기관</span></div>
-        <p class="small muted">이 과정에서 2D·3D 팀 프로젝트를 진행했습니다.</p>
+        <p class="small muted">이 과정에서 2D·3D 팀 프로젝트와 인크리멘탈 게임잼을 진행했습니다.</p>
       </div>
       <div>
         <h4><span class="todo">TODO</span> 학교 · 학과</h4>
@@ -1116,7 +1372,7 @@ footer p{margin-top:16px}
 <script>
 /* ══════════════════════════════════════════════════════════════
    프로젝트 · 탭 전환
-   - 카드(#shotgun, #lumen)를 누르면 그 프로젝트만 보임
+   - 카드(#shotgun, #lumen, #ddalkkak)를 누르면 그 프로젝트만 보임
    - 탭(만든 것 / 오류 해결)을 누르면 그 목록만 보임
    - 페이지 안 링크가 숨은 곳(#lumen-fix-1 등)을 가리키면
      프로젝트와 탭을 먼저 열고, 항목을 펼친 뒤 그 위치로 이동
