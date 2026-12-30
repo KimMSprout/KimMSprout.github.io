@@ -274,7 +274,7 @@ pre .k{color:var(--mint)}
 .clips.wide img{height:auto;aspect-ratio:auto}
 .clip figcaption{font-size:12.5px;color:var(--dim);margin-top:5px}
 
-/* 오류 해결: 문제 → 설계 → 해결 단계 */
+/* 오류 해결: 문제 → 설계 → 해결 (→ 측정) 단계 */
 .steps{list-style:none;position:relative;margin-top:4px}
 .steps>li{position:relative;padding:0 0 18px 34px}
 .steps>li:last-child{padding-bottom:0}
@@ -286,6 +286,14 @@ pre .k{color:var(--mint)}
 .steps .p .dot{background:var(--todo)} .steps .p h5{color:var(--todo)}
 .steps .d .dot{background:var(--warn)} .steps .d h5{color:var(--warn)}
 .steps .f .dot{background:var(--ok)}   .steps .f h5{color:var(--ok)}
+.steps .m .dot{background:var(--accent)} .steps .m h5{color:var(--accent)}
+/* 성능 측정 표: 전·후 비교 */
+.perf{margin:10px 0 8px;font-size:13.5px}
+.perf th,.perf td{padding:8px 10px;text-align:right;white-space:nowrap}
+.perf th:first-child,.perf td:first-child{text-align:left;white-space:normal;font-weight:600}
+.perf td:last-child{font-weight:700;color:var(--accent)}
+.steps .perf-cond,.perf-cond{font-size:12.5px;color:var(--dim)}
+@media(max-width:600px){.perf{font-size:12px}.perf th{font-size:11px}.perf th,.perf td{padding:7px 5px}.perf td:first-child{word-break:keep-all}}
 .commit{display:inline-block;font-family:var(--mono);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin-top:8px}
 .commit:hover{border-color:var(--accent)}
 
@@ -762,18 +770,31 @@ footer p{margin-top:16px}
           </details>
 
           <details class="item" id="shotgun-fix-4">
-            <summary><span class="no">04</span><span class="ttl">대시할 때마다 잔상·VFX를 새로 생성</span><span class="arrow">▸</span>
+            <summary><span class="no">04</span><span class="ttl">대시할 때마다 잔상을 새로 생성</span><span class="arrow">▸</span>
               <span class="sum">메모리 · 생성·파괴를 오브젝트 풀로 교체</span></summary>
             <div class="in">
               <ol class="steps">
                 <li class="p"><span class="dot">1</span><h5>문제</h5>
-                  <p>대시 한 번에 잔상 여러 개와 먼지 VFX를 <code>Instantiate</code>/<code>Destroy</code>하고 있었습니다. 기능을 먼저 붙이며 'TODO: 풀링' 주석으로 남겨 둔 부분이었습니다.</p></li>
+                  <p>대시 한 번에 잔상 6개를 <code>Instantiate</code>/<code>Destroy</code>하고 있었습니다. 기능을 먼저 붙이며 'TODO: 풀링' 주석으로 남겨 둔 부분이었습니다.</p></li>
                 <li class="d"><span class="dot">2</span><h5>설계</h5>
                   <p>연속 대시 상황을 기준으로 풀 크기를 정했습니다. 시작할 때 미리 만들어 두는 수와, 무한히 늘지 않도록 상한을 함께 둡니다.</p>
                   <div class="flow"><span>미리 생성: 대시 5 · 잔상 12</span><i>→</i><span>상한: 10 · 20</span></div></li>
                 <li class="f"><span class="dot">3</span><h5>해결</h5>
-                  <p><code>DashPool</code>로 바꿔 연속 대시 중 생성·파괴가 사라졌습니다. <span class="todo">TODO: Profiler로 GC Alloc 전후 측정값 추가</span></p>
+                  <p>잔상과 먼지 VFX를 <code>DashPool</code>에서 꺼내 쓰도록 바꿔, 연속 대시 중 생성·파괴가 사라졌습니다.</p>
                   <a class="commit" href="https://github.com/GA1-Team-Project/2d-team04/commit/7ea2fa1b" target="_blank" rel="noopener">commit 7ea2fa1b</a></li>
+                <li class="m"><span class="dot">4</span><h5>측정</h5>
+                  <p>대시 1회 기준으로 풀링 직전 커밋과 비교했습니다.</p>
+                  <table class="perf">
+                    <thead><tr><th>대시 1회</th><th>전</th><th>후</th><th>변화</th></tr></thead>
+                    <tbody>
+                      <tr><td>Instantiate 횟수</td><td>6회</td><td>0회</td><td>없앰</td></tr>
+                      <tr><td>생성·회수 시간</td><td>0.97ms</td><td>0.53ms</td><td>−45%</td></tr>
+                      <tr><td>GC 할당 횟수</td><td>54회</td><td>21회</td><td>−62%</td></tr>
+                      <tr><td>GC 할당량</td><td>9.2KB</td><td>8.2KB</td><td>−11%</td></tr>
+                    </tbody>
+                  </table>
+                  <p>할당량은 조금만 줄었고, 전체 프레임 시간은 차이가 없었습니다. 대시 한 번의 비용이 원래 작았기 때문입니다.</p>
+                  <p class="perf-cond">측정 조건: Unity Profiler 카운터(ProfilerRecorder) · Windows 개발 빌드 · 1280×720 · i9-14900HX, RTX 4060 Laptop · 대시 100회씩 5번 실행한 중앙값. 생성·회수 시간은 전이 Instantiate+Destroy, 후가 오브젝트 켜기+끄기이고, GC는 대기 상태의 할당을 뺀 값입니다. 같은 커밋에서 잔상 프리팹의 무기 스프라이트도 빠졌습니다.</p></li>
               </ol>
             </div>
           </details>
@@ -788,12 +809,12 @@ footer p{margin-top:16px}
           <li><span class="todo">TODO: 내 말로 한 줄</span></li>
         </ul></div>
         <div class="minus"><h4>− 한계</h4><ul>
-          <li>풀링을 했지만 전후 성능을 측정하지 않았습니다.</li>
+          <li>풀링 효과를 개발 중에 재지 않고, 프로젝트가 끝난 뒤에 측정했습니다.</li>
           <li>테스트가 스탯·강화 규칙에만 있고 사격 로직에는 없습니다.</li>
           <li>pre-commit 포맷 검사를 프로젝트 중간에 꺼 두었습니다.</li>
         </ul></div>
         <div class="next"><h4>→ 다음에는</h4><ul>
-          <li>최적화는 Profiler 수치(전·후, 측정 조건)와 함께 남기기</li>
+          <li>최적화 전에 Profiler로 먼저 재고, 비용이 큰 곳부터 고치기</li>
           <li>조준 방향 계산처럼 버그가 났던 곳부터 테스트로 고정</li>
         </ul></div>
       </div>
@@ -890,7 +911,7 @@ footer p{margin-top:16px}
       </div>
 
       <div class="tabbar" role="tablist" aria-label="Lumen 상세">
-        <button role="tab" id="lumen-tab-built" aria-controls="lumen-built" aria-selected="true">만든 것 <span class="cnt">6</span></button>
+        <button role="tab" id="lumen-tab-built" aria-controls="lumen-built" aria-selected="true">만든 것 <span class="cnt">7</span></button>
         <button role="tab" id="lumen-tab-fixes" aria-controls="lumen-fixes" aria-selected="false" tabindex="-1">오류 해결 <span class="cnt">4</span></button>
         <div class="tools"><button type="button" data-toggle-all>모두 펼치기</button></div>
       </div>
@@ -1012,7 +1033,6 @@ footer p{margin-top:16px}
               <ul>
                 <li>3D 거리 감쇠와 무작위 클립 선택 SFX</li>
                 <li>사운드 목록은 SO로 관리</li>
-                <li>몬스터·투사체·경험치 구슬에 오브젝트 풀 적용 (재사용 시 <code>OnSpawned</code>로 초기화)</li>
               </ul>
               <div class="clips">
                 <figure class="clip"><a href="assets/lumen/light-burst.webp" target="_blank" rel="noopener"><img src="assets/lumen/light-burst.webp" alt="슬라임에 빛 공격으로 스택 6을 쌓은 뒤 어둠 모드 검 공격으로 빛 폭발을 일으키는 장면" loading="lazy"></a><figcaption>빛 공격 → 스택 x6 표시 → 어둠 공격 → 빛 폭발 VFX</figcaption></figure>
@@ -1030,6 +1050,28 @@ footer p{margin-top:16px}
                 <li>ESC를 길게 눌러 컷씬 건너뛰기</li>
               </ul>
               <div class="files">TutorialDirector.cs · TutorialStep.cs</div>
+            </div>
+          </details>
+
+          <details class="item" id="lumen-built-7">
+            <summary><span class="no">07</span><span class="ttl">몬스터 오브젝트 풀 적용 · 성능 측정</span><span class="arrow">▸</span>
+              <span class="sum">3구역 웨이브 전체에서 Instantiate 시간 75%, GC 할당량 50%를 줄였습니다.</span></summary>
+            <div class="in">
+              <p>팀원이 만든 공용 풀을 몬스터·투사체·경험치 구슬·피격 VFX에 적용했습니다. 다시 꺼낼 때는 <code>OnSpawned</code>로 체력과 상태를 초기화합니다.</p>
+              <table class="perf">
+                <thead><tr><th>웨이브 3개 전체</th><th>풀 끔</th><th>풀 켬</th><th>변화</th></tr></thead>
+                <tbody>
+                  <tr><td>Instantiate 시간</td><td>415ms</td><td>104ms</td><td>−75%</td></tr>
+                  <tr><td>GC 할당량</td><td>8.5MB</td><td>4.2MB</td><td>−50%</td></tr>
+                  <tr><td>GC 수집 시간</td><td>13.3ms</td><td>5.2ms</td><td>−61%</td></tr>
+                  <tr><td>평균 프레임 시간</td><td>4.56ms</td><td>4.37ms</td><td>−4%</td></tr>
+                </tbody>
+              </table>
+              <p>평균 프레임 시간은 조금만 줄었습니다. 풀을 미리 채워 두지 않아 처음 나오는 몬스터는 새로 생성되고, 소환 VFX에는 풀을 적용하지 않아 Instantiate가 남아 있습니다.</p>
+              <p class="perf-cond">측정 조건: Unity Profiler 카운터(ProfilerRecorder) · Windows 개발 빌드 · 1280×720 · i9-14900HX, RTX 4060 Laptop · 같은 빌드에서 풀만 켜고 끔 · 몬스터 158마리(동시 최대 25마리)를 정해진 시간마다 자동으로 처치 · 5번 실행한 중앙값. 프레임 시간은 CPU의 PlayerLoop 기준입니다.</p>
+              <a class="commit" href="https://github.com/GA1-3DTeam-Project-5/3d-team05/commit/696a90ae" target="_blank" rel="noopener">commit 696a90ae</a>
+              <a class="commit" href="https://github.com/GA1-3DTeam-Project-5/3d-team05/commit/c6db77cf" target="_blank" rel="noopener">commit c6db77cf</a>
+              <div class="files">Monster.cs · RangeMonster.cs · FireBall.cs · Exp.cs · MonsterVfxFeddback.cs</div>
             </div>
           </details>
         </div>
@@ -1116,13 +1158,13 @@ footer p{margin-top:16px}
         </ul></div>
         <div class="minus"><h4>− 한계</h4><ul>
           <li>자동화 테스트가 없습니다. 상태 전이 버그를 플레이로만 찾았습니다.</li>
-          <li>성능 측정 기록이 없습니다.</li>
+          <li>오브젝트 풀을 미리 채우지 않아 첫 웨이브에 생성 비용이 남아 있습니다.</li>
           <li>샌드웜 공격 클래스가 1,100줄을 넘어 한 파일에 너무 많은 일을 합니다.</li>
         </ul></div>
         <div class="next"><h4>→ 다음에는</h4><ul>
           <li>FSM 상태 전이를 EditMode 테스트로 고정</li>
           <li>큰 패턴 클래스를 단계별로 나누기</li>
-          <li>몬스터 다수 스폰 상황의 Profiler 측정</li>
+          <li>스테이지 시작 때 풀을 미리 채우고 다시 측정하기</li>
         </ul></div>
       </div>
     </article>
